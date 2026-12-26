@@ -1,0 +1,46 @@
+{
+  "discard": {
+    "check": "translation",
+    "log": "d7144bee58265e8dcd9877910cc0d8b4563daf1b3e5c3c780011231199cf7b2f",
+    "mutant": "rem0 < 6'd12",
+    "original": "rem0 < 6'd13",
+    "sha256": "cf692ad878796d0c742da78a63c4a4d70c9044b76fa60c5b28fd3c0120433cc1",
+    "status": "rejected",
+    "witness": "SAT counterexample"
+  },
+  "signed": {
+    "check": "encode",
+    "log": "669975a25732e1050e3b8b7d71b3dddbbc758d07eb14cbf56be2f73adf940d05",
+    "mutant": "first ? ~word : ~word",
+    "original": "first ? word : ~word",
+    "sha256": "078fe313640c04080f2f9fd9732f73618f2f69906d8eb0b4d1c838538ed46573",
+    "status": "rejected",
+    "witness": "SAT counterexample"
+  },
+  "stable": {
+    "check": "tournament",
+    "mutant": "updated[0 +: 16] < updated[16 +: 16]",
+    "original": "updated[0 +: 16] <= updated[16 +: 16]",
+    "sha256": "fe179748aff1ff17827bb06dc611527dccb7f2a7ab20eb4a4b9e4ebc28acdeb4",
+    "status": "rejected",
+    "witness": "ordered tree check"
+  },
+  "stall": {
+    "check": "controller",
+    "log": "c5e77f413038d563e22e6d4935df747c9ebca57d9d326b2587e296b4aef7c413",
+    "mutant": "pending <= ready;",
+    "original": "pending <= valid && ready;",
+    "sha256": "cfc655310af003657b380fef3e7cd8a2a2496fea70837524b16ecca0eba09ae6",
+    "status": "rejected",
+    "witness": "SAT counterexample"
+  },
+  "tie": {
+    "check": "resolve",
+    "log": "bf2427ad27ec07420932ba82a8849c88b4a7d3ee899fa169689a516f1199a143",
+    "mutant": "m0[0] ? 4'd1",
+    "original": "m0[0] ? 4'd0",
+    "sha256": "243f208e93ecb8b0a6458b53b6a8425aecb191f82a32127bf6ba0d9617da254a",
+    "status": "rejected",
+    "witness": "SAT counterexample"
+  }
+}

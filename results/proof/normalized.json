@@ -1,0 +1,46 @@
+{
+  "bits": 12,
+  "bucket": 1,
+  "checker_sha256": "08acbc5c72cf8623b706cdee7ced226d2dc30c43145946490b2ec745011052ff",
+  "checks": {
+    "controller": {
+      "command": "read_verilog -formal -sv work/proof/normalized/controller.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "b5a10cf6ca8b7a40236abc4243cdef6afb1dc80443ad4a7ed13f5338b4820cd1",
+      "proof_lines": [
+        "Solving problem with 13494 variables and 34498 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 20.138,
+      "status": "UNSAT"
+    },
+    "ram": {
+      "command": "read_verilog -formal -sv work/proof/normalized/ram.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "fc88cac2b18f2a12136fb2196a8574b2ba74164970410ef67b3752216ef3d475",
+      "proof_lines": [
+        "Solving problem with 301230 variables and 794357 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 268.05,
+      "status": "UNSAT"
+    }
+  },
+  "contexts": 4,
+  "inputs_exponent": 384,
+  "mode": "normalized",
+  "proof_driver": "55b20c8522233006f1f9f598cfbd2024a8b89d6fa654d2ae7740fac0b6932595",
+  "radius": 10,
+  "rtl": "rtl/normalized.v",
+  "rtl_sha256": "035a2178679a29fc7529fc81cab5585beda6381176d11855efc3c89033c404f7",
+  "spec": "specs/radio.json",
+  "spec_sha256": "3b6dd067fc10640e0cd88498292e1fcd1461677e35d6b5f7d6062af37c4e63bd",
+  "status": "PASS",
+  "tag_modulus": 64,
+  "uses": {
+    "boundpair": "3d5972d5cf20b7923a4e622c0d7e3b6fc3c6ef383233843a474f619e6415816d",
+    "fast": "69a44e3064f99775ab78112cc90b49c67cc426f1cfa924528986710d748748d2",
+    "parallel": "fa3ea32f745e01557fdae231cf783fc48c041bbb5860bd14ccfc20a5a448435a"
+  },
+  "weight": 16
+}

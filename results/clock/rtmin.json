@@ -1,0 +1,57 @@
+{
+  "asc": "fa7c9162408aa931da696585a9bd8430bfd402804b0ccbd5ccad80529d8ec8c1",
+  "check": [
+    "icetime",
+    "-d",
+    "hx8k",
+    "-i",
+    "-m",
+    "-t",
+    "-r",
+    "work/clock/rtmin.rpt",
+    "work/clock/rtmin.asc"
+  ],
+  "command": [
+    "nextpnr-ice40",
+    "--hx8k",
+    "--package",
+    "ct256",
+    "--seed",
+    "11",
+    "--freq",
+    "24",
+    "--json",
+    "work/chips/rtmin/net.json",
+    "--asc",
+    "work/clock/rtmin.asc",
+    "--report",
+    "work/clock/rtmin.json"
+  ],
+  "critical_paths": [
+    {
+      "end": "posedge clk$SB_IO_IN_$glb_clk",
+      "ns": 30.46300021559,
+      "start": "posedge clk$SB_IO_IN_$glb_clk"
+    },
+    {
+      "end": "<async>",
+      "ns": 4.615000069141388,
+      "start": "<async>"
+    },
+    {
+      "end": "posedge clk$SB_IO_IN_$glb_clk",
+      "ns": 14.253000169992447,
+      "start": "<async>"
+    },
+    {
+      "end": "<async>",
+      "ns": 29.54300034046173,
+      "start": "posedge clk$SB_IO_IN_$glb_clk"
+    }
+  ],
+  "icetime": 32.68,
+  "limit": 24,
+  "net": "31d747034604fcb727452399c2544192809ce686030ff19be7e295cae602a782",
+  "nextpnr": 32.82670974731445,
+  "seconds": 68.361
+}

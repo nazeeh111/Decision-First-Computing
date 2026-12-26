@@ -1,0 +1,440 @@
+% Decision-First Computing. Compile with Tectonic or a current LaTeX distribution.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=18pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,array,xcolor,microtype}
+\definecolor{ink}{HTML}{102F30}
+\definecolor{teal}{HTML}{006750}
+\definecolor{muted}{HTML}{485E5E}
+\definecolor{rulegray}{HTML}{C4D2CC}
+\definecolor{panel}{HTML}{EDF4EF}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal,pdfauthor={Technical research report},pdftitle={Decision-First Computing: Synthesizing Hardware from the Information Required to Decide}]{hyperref}
+\setlength{\parindent}{0pt}
+\linespread{1.065}\selectfont
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\makeatletter
+\let\rawinput\@@input
+\def\ps@study{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{teal}\bfseries Decision-First Computing\hfil\normalfont\sffamily\small\color{muted}Hardware synthesis \enspace / \enspace Technical report}\vskip 5pt{\color{rulegray}\hrule height .55pt}}}%
+\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{{\color{rulegray}\hrule height .55pt}\vskip 5pt\hbox to\textwidth{\color{muted}\sffamily\footnotesize 26 December 2026\hfil Exact decisions in fixed filter banks\hfil\textbf{\thepage}}}}%
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{study}
+\newcounter{partno}
+\newcommand{\chapterline}[1]{\clearpage\stepcounter{partno}\phantomsection\pdfbookmark[1]{#1}{sect.\thepartno}
+{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont
+\textcolor{teal}{\ifnum\value{partno}<10 0\fi\thepartno}\hspace{12pt}#1\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\color{teal}\sffamily\bfseries #1}}
+\newcommand{\paneltext}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent
+\colorbox{panel}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\small #1\end{minipage}}\par\endgroup}
+\newcounter{pic}
+\newcommand{\pic}[2]{\par\addvspace{6pt}\refstepcounter{pic}\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par\nobreak
+{\sffamily\small\color{muted}\textbf{\color{teal}Figure \thepic.}\enspace #2\par}\vspace{1pt}}
+\newcommand{\note}[1]{\par{\sffamily\small\color{muted}#1\par}}
+\newcommand{\tabstart}{\par\begingroup\small\sffamily\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.16}}
+\newcommand{\tabend}{\endgroup\par}
+\newcommand{\file}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\ind}[1]{\mathbf{1}[#1]}
+\newcommand{\argmin}{\mathop{\rm arg\,min}}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+{\sffamily\small\color{teal}\textbf{Technical report}\hfill 26 December 2026\par}
+\vspace{6pt}{\color{teal}\hrule height 1.5pt}\vspace{18pt}
+{\sffamily\bfseries\fontsize{32}{36}\selectfont Decision-First Computing\par}
+{\fontsize{18}{22}\selectfont Synthesizing hardware from the information\\required to decide\par}
+\vspace{8pt}
+\lead{Abstract.}
+When a matched-filter bank returns only the winning index, we can discard absolute scores. We characterize exactly which input prefixes can share state without changing any future answer. A 16-way radio bank needs 44 bits of decision state in a known-depth, one-pass model. Nested translations recover the exact surviving gaps in two short stages. Five independent requests share one read port and stop at the earliest sufficient bit plane.
+
+The composed proofs cover all $2^{384}$ signed inputs. On simulated chip noise with standard deviation equal to signal amplitude, the refined bank reads 2.293 of 12 words. With data resident, mapped simulation and routed clocks give 32.60 million tagged decisions per second in the measured window, versus 11.74 for a deeply pipelined full evaluation. Both use two RAMs and about 1,640 packed cells. No physical power was measured.
+
+\pic{trace}{A simulated RTL decision. Columns are candidate IDs. The translated costs of live candidates remain exact. After three reads, only ID 3 survives. All $2^{288}$ completions return that same symbol.}
+\paneltext{\lead{Deployment condition.} The main gain is capacity. Mean latency is 152 versus 149 ns. Reloading every 16 inputs at one write per local clock favors the deep pipeline. A common 30-million-word/s supply favors refinement. Ordering adds storage.}
+\vfill
+{\sffamily\small\color{muted}Research prototype \hfill RTL, formal checks, benchmark data and editable source included\par}
+
+\chapterline{What is already known?}
+A numerical score and the fact that it beats a competitor have different information requirements. An exact geometric orientation can be decided by a cheap floating-point filter on easy inputs and higher precision otherwise \cite{shew,pion}. Sequential precomputation and telescopic units already exploit determined outputs and variable latency \cite{ali,benini}. The broad premise of this report has a substantial history.
+
+\sub{The closest precedents}
+\lead{Bounded relative state.} Consider one run of a discounted-sum automaton per row. Read planes from most to least significant and give each run its per-plane cost. Multiplying by a power of two turns the discounted value into a prefix integer. The recoverable gaps of Boker and Henzinger \cite{boker} then closely resemble our exact-normalization baseline. Comparator automata also saturate unrecoupable differences \cite{bansal}. Common translation is familiar from Viterbi metric management \cite{viterbi}.
+
+\lead{Deciding before finishing the numbers.} Verbovskyi and Zhabin compare the two leading logits with a bound on the residual digits \cite{gap}. Soft decoding already has sufficient optimality tests \cite{opt}. Partial-chip correlation and symmetry are established in low-power receivers \cite{partial,zig}. Even perfect classification accuracy on a test set would be weaker than the pointwise property required here.
+
+\lead{Pruning and representation.} Partial-distance vector quantization on FPGAs, bit-serial search and incremental inner-product retrieval already combine ordering, bounds and layout \cite{vq,bitnn,mips}. Exact template matching can discard regions using a correlation bound \cite{match}. Constant matrix optimization can eliminate shared arithmetic \cite{cse}. Each baseline here also gets the cheap constant-mask representation.
+
+\lead{Learning-based hardware.} Threshold folding, adaptive bit ordering and learned pruning all reduce AI computation \cite{finn,bitfair,prune}. A bound can exactly implement a learned pruning threshold while the resulting network still disagrees with the unpruned model. Here every skip is accountable to the given original objective, without a fitted error tolerance.
+
+\sub{The claim left to test}
+The candidate contribution is the characterization and count of interchangeable prefixes, coupled to a compiler for verified exclusion and the earliest whole-plane decision. \href{https://patents.google.com/patent/US6189126B1/en}{US6189126B1} already derives a shared correction from the high bits of trellis metrics and retains low bits. We claim no priority for that operation. The additional question is when permanent exclusion and further translation preserve the exact future answers.
+
+The companion \file{audit/novelty.md} covers additional work on precision, formal filters, AI accelerators and ordered symbol decisions. This technical comparison cannot establish priority or patent clearance.
+
+\chapterline{Choosing the observable}
+\sub{Why a coherent soft symbol?}
+We wanted a commercially recognizable decision, meaningful arithmetic, public constants and an adversary strong enough to defeat plausible shortcuts. The 2.4 GHz IEEE 802.15.4 spreading table has 16 rows and 32 chips \cite{ti}. It allows 512 signed contributions to compete for a four-bit result. The small fixed bank also admits aggressive conventional logic. Testing against generic multipliers would overstate the opportunity.
+
+A timing-acquisition search would require sliding-window reuse, phase and FFT baselines. Normalized image correlation introduces divisors. Arbitrary vector retrieval requires credible memory and index costs. Rectangular QAM already has inexpensive slicers. A large AI model may consume the scores downstream. We therefore start after timing and carrier recovery, and test transfer to fixed binary prototypes on digit images.
+
+\paneltext{\lead{What the detector does.} Each group of 32 real chip measurements encodes a possible four-bit symbol. The bank picks the sequence whose bipolar template correlates most strongly with those measurements. A request for the peak amplitude, a detection threshold or a probability vector would be a different contract.}
+
+\sub{Bit-exact contract}
+Let $M_i$ be the set of positive positions of row $i$. A column is numbered left to right in the specification and maps to that bit index on the bus. The input is
+\[
+ x_j\in\{-2^{B-1},\ldots,2^{B-1}-1\},\qquad
+ S_i=\sum_{j\in M_i} x_j-\sum_{j\notin M_i}x_j .
+\]
+Return the smallest index attaining the largest $S_i$. Arithmetic is over integers. There is no rounding, wraparound, clipping or normalization inside this contract. A direct implementation can sign-extend before negation and use $B+\lceil\log_2 n\rceil+1$ signed bits. In the radio experiment $n=32$, $B=12$ and $-65520\le S_i\le65520$. Every bit pattern is legal. Ties include a completely flat input.
+
+\sub{Remove a whole number before generating logic}
+All rows have equal weight. Delete their common intersection and call the remaining positive sets $A_i$, each of size $W$. Put $U=2^{B-1}-1$ and $y_j=U-x_j$. Because
+\[
+ S_i=2\sum_{j\in M_i}x_j-\sum_jx_j,\qquad
+ C_i=\sum_{j\in A_i}y_j=WU-\sum_{j\in A_i}x_j ,
+\]
+the required output is the stable minimum of $C_i$. The difference $S_i-S_j$ equals $2(C_j-C_i)$. Columns absent from all $A_i$ need no count logic. The leading bit of $y_j$ is the sign bit of $x_j$ and its remaining bits are inverted. No subtractor is needed for this conversion. For the radio bank $W=16$ and $0\le C_i\le65520$, so a full cost needs 16 unsigned bits.
+
+\chapterline{The exact price of a prefix}
+After $t$ most-significant planes, let $r=B-t$, $D=2^r$, $c_i$ be the current plane's bit count on $A_i$, and $P_i$ be the sum of observed prefixes. Then
+\[
+ P_i^{(0)}=0,\qquad P_i^{(t)}=2P_i^{(t-1)}+c_i,\qquad
+ C_i=D P_i^{(t)}+T_i .
+\]
+Here $T_i$ is the sum of the unknown suffixes on $A_i$. The full-score designs implement this recurrence with sufficient width. For a reference row $j$ and a competitor $i$, write $h_{ji}=|A_j\setminus A_i|$. Equal weight makes this symmetric. The radio bank gives $h_{ji}\in\{6,7,8,9,10\}$ for different rows. Put $H=\max h_{ji}=10$.
+
+\sub{Theorem 1. The earliest possible whole-plane decision}
+Let $j$ be the first minimum of $P$. Every completion selects $j$ exactly when, for each $i\ne j$,
+\begin{equation}
+ D(P_i-P_j)-h_{ji}(D-1)\ \ge\ \ind{i<j}.
+ \label{eq:tight}
+\end{equation}
+\textit{Proof.} Completing all $y$ suffixes with zero selects $j$. Shared positions vanish in $T_i-T_j$. Its smallest feasible value is $-h_{ji}(D-1)$, attained by maximizing the suffixes in $A_j\setminus A_i$ and zeroing those in $A_i\setminus A_j$. Thus a failure supplies a completion on which $i$ outranks $j$. This same corner is worst for $j$ against all its rivals. If all tests pass, even an earlier index cannot beat or tie $j$. \hfill\rule{.8ex}{.8ex}
+
+This is both a stopping rule and a lower bound for any exact machine reading this same prefix. The circuit can compare the integer gap to
+\[
+ h_{ji}-\left\lfloor\frac{h_{ji}-\ind{i<j}}{2^r}\right\rfloor .
+\]
+The pair-bound baseline does precisely this. It stores the table as logic, finds a stable leader and broadcasts the relevant thresholds to the lanes.
+
+\sub{A cheaper sufficient test}
+The inequality $P_i-P_j\ge H$ implies $C_i-C_j\ge H>0$. This works even for a witness $j$ other than the final winner. Estimating each score independently gives the larger conservative constant $W$. The difference between $W$ and $H$ is the value of allowing the two unfinished scores to share inputs, a standard lesson of relational range analysis \cite{cousot,aa,ibp}.
+
+\sub{A numerical witness}
+In Figure 1, after two planes the prefix costs of rows 3 and 9 are 15 and 21. Their disagreement count on each side is 7. The smallest possible cost gap is $1024(21-15)-7(1023)=-1017$. An unseen suffix could still defeat row 3. After the next plane their prefixes are 34 and 46. The minimum gap is now $512(46-34)-7(511)=2567$. Row 9 can no longer win. Even allowing all ten exclusive positions would leave a positive gap of 1034.
+
+\chapterline{One interval, two uses}
+The exact prefix test requires a leader and pair-specific comparisons. We ask instead for a cheap shared integer $F$ and a guarantee that some live cost lies in $[F,F+Q-1]$ with none below it. We never need the identity of that witness to reject a row.
+
+\sub{Theorem 2. A width independent of precision}
+Use a positive dyadic bucket size $Q$. Set $L=H+Q-1$. A live register $g_i$ is in $[0,L-1]$, with an additional dead marker. Initialize every row to zero. For each input plane compute
+\begin{align}
+ z_i&=2g_i+c_i \quad\text{for live rows},\\
+ F&=Q\left\lfloor\frac{\min_{\rm live}z_i}{Q}\right\rfloor,\\
+ g'_i&=\begin{cases}
+ z_i-F &\text{if live and } z_i-F<L,\\
+ \bot &\text{otherwise}.
+ \end{cases}\label{eq:update}
+\end{align}
+The minimum in this notation need only be located to a bucket. Disjoint occupancy bits followed by a first-occupied encoder suffice.
+
+\textit{Proof.} Maintain a common integer $O$ with $P_i=O+g_i$ on every live row. At least one live residual is below $Q$ and the actual final winner is live. Initially $O=0$. At a step some witness $j$ has $F\le z_j\le F+Q-1$. A discarded $i$ has $z_i\ge F+H+Q-1$, so $z_i-z_j\ge H$. This equals the new true prefix gap. The cheap test proves $i$ cannot win regardless of what later happens to $j$. Survivors satisfy the invariant with $O'=2O+F$. Row $j$ remains below $Q$. The circuit does not store $O$.
+
+When one row remains, return it. Otherwise the last plane gives exact relative costs with a stable minimum among the rows below $Q$. A low-bit resolver and an index encoder implement the fallback. No replay or parallel full-precision bank is required. \hfill\rule{.8ex}{.8ex}
+
+\paneltext{\lead{Why both endpoints matter.} With $Q=4$ and $H=10$, a translated cost of 12 can be only 9 behind the witness. Discarding at 13 guarantees at least 10. Subtracting the lower endpoint keeps all live differences exact. The loss of precision is confined to the question of when to stop.}
+
+\sub{State and detector sizing}
+There are $L+1=H+Q$ symbols including the dead marker. They need $s=\lceil\log_2(H+Q)\rceil$ bits. Since the smallest old residual is at most $Q-1$, the new minimum cannot exceed $2(Q-1)+W$. The number of possible bucket bases is at most $2+\lceil(W-1)/Q\rceil$. Both bounds are independent of $B$.
+
+\sub{Where this bound is tight}
+If the only retained facts about a competitor are the upper endpoint and the diameter, a lead of $H-1$ cannot suffice uniformly. For a pair at distance $H$ and $D>H$, the worst gap is $D(H-1)-H(D-1)=H-D<0$. More information about the pair, the actual witness or the finite tail can improve this envelope. The tightness claim is specific to this abstraction.
+
+\chapterline{Compiling the circuit}
+The input is a small JSON objective with the signed width, ordered masks, bipolar argmax and first-index tie rule. The compiler rejects ragged, unequal-weight, duplicated or nonbinary rows and unrecognized semantics. It deletes constant columns, derives the disagreement matrix, sizes the reference and residual datapaths, and emits fixed-mask Verilog. No training data enter the hardware generator.
+
+At a normalized state budget of $s$ bits the largest legal dyadic $Q$ satisfies $Q\le 2^s-H$. The default uses the smallest $s$ allowing $Q=1$, then the largest supported dyadic bucket at that width. This minimizes the number of possible bucket bases within this family. The two goals of minimizing logic and minimizing reads are not equivalent. The generator also exposes a bucket override.
+
+\pic{architecture}{Retimed datapath for $H=10$, $Q=4$. Each plane can advance all 16 lanes together. Mask positions are compile-time constants. A separate match flag can force retirement on the sign plane.}
+
+\sub{Moving the clock boundary}
+The original stores 16 four-bit translated states and a 32-bit plane. Its critical path includes counting, bucket selection, subtraction and resolution. The retimed version instead registers each raw $z_i$ before translation. A live value is at most $2(12)+16=40$. A dead lane sends 63. Even after the largest reachable subtraction, $63-20\ge13$, so a dead lane stays dead. Six register bits per row replace four, but the input plane register disappears. The design also stores 16 match flags, a plane counter and the response. The raw values sum to 96 of the 121 flip-flops.
+
+The proof does not require a perfect sign pattern. When that shortcut fails, the normal update is already in progress. Mask counts can still switch on dead lanes. All downstream activity estimates use mapped gates, so deleting a mathematical row earns no automatic switching credit.
+
+\chapterline{How much can be skipped?}
+\sub{An exact shortcut, then a counterexample}
+When the first plane has nonnegative $x$ on every varying positive position of row $j$ and negative $x$ on its varying negative positions, that row wins strictly. An exclusive positive chip is at least zero and an exclusive negative chip is at most $-1$. Every rival has at least one of each. For this bank and $B=12$, this test also recognizes every forced sign-only winner. In (\ref{eq:tight}), $D=2048>H$ requires the maximum possible first-digit difference $h_{ji}$ against every rival. The union of all those disagreements covers every varying position.
+
+Consider an input with $x=1024$ on row $j$'s positive chips and $1023$ elsewhere. The sign plane is uniform. The next plane aligns perfectly. From the second plane onward every prefix gap is exactly $h_{ji}$ since $y$ takes values 1023 and 1024. The pair test finishes in two reads, while the diameter test and the ordinary bucket machine require all 12. This gap can grow with $B$ using $2^{B-2}$ and $2^{B-2}-1$. A state bound alone gives no constant bound on excess reads.
+
+\sub{A one-bit repair}
+The optional prefix guard remembers whether every earlier word was uniform across chips. In that case every row has the same prefix cost. Apply the pattern test to the first nonuniform \emph{cost} plane, using zeros at the proposed winner's positive positions. The new prefix gap is $h_{ji}$, which leaves at least $h_{ji}$ units even after the worst suffix. The guard is conservative when previous costs tie for other reasons.
+
+We designed this repair after finding the counterexample. The mapped guard reads 2 planes instead of 12 for every one of the 16 winners. On 352 aligned patterns over both signs and 11 bit positions, the mean changes from 12 to 7. On 512 noisy positive-offset patterns it changes from 7.20 to 6.46. On 512 narrow random inputs both need 11.83. These are post-hoc stress tests. The guard adds 23 LUTs and one flip-flop. It saves no reads on the main radio set.
+
+\sub{An adversary can demand every plane}
+At all-zero input every row ties. Changing one lower bit at a position outside $M_0$ or the sign bit inside $M_0$ changes the winner. All columns vary. This gives 192 individually sensitive bits and at least one sensitive bit on every plane. Any deterministic exact algorithm observing whole planes must read all 12 on that input, even with adaptive plane order. A different observation primitive would require a different lower bound \cite{trees}.
+
+\input{state.tex}
+\chapterline{Checking every legal input}
+The instance proof covers every 32-chip signed 12-bit vector, including ties, legal stalls and successive queries after synchronous reset. The checker reads the emitted RTL independently. A verified compiler such as Vericert offers a stronger translation guarantee \cite{vericert}.
+
+\sub{A compositional proof}
+\lead{Arithmetic.} An independent checker reads the JSON masks and the Yosys hierarchy. It matches port bit IDs, reconstructs the unsigned linear polynomials of the 240 count adders and checks each intermediate width. SAT checks signed digit conversion, sign comparisons and full accumulation. The tree checker requires unsigned comparisons, matching cost and index selections, stable left ties and exactly the ordered leaves.
+
+\lead{Inductive step.} SAT quantifies over all legal states and arbitrary counts from zero through $W$, including unreachable combinations. It checks exact survivor values, persistent discards, sufficient exclusion gaps, a low witness and stable resolution. Z3 checks the recoding, translation, width and exclusion inequalities at every depth. The induction in Section 4 composes the checks.
+
+\lead{Control and retiming.} A two-frame SAT miter checks an arbitrary transition with unconstrained submodule outputs. It proves reset, hold, handshake, address, retirement and response for induction over any number of transactions. Another checks the moved register boundary and all-zero reset. We also check the guard bit and trace value and index through 80 pipeline register bits, crossing one positive edge per path.
+
+\sub{Independent checks and limitations}
+A second miter puts both complete cores alongside direct signed sums for four rows, six chips and three bits. SAT and an independent bit-parallel truth-table evaluator both cover all 262,144 inputs. Five deliberately injected errors in sign, discard, priority, stall and reference comparison were rejected. A reviewer checked the main proof and RTL. Another independently reproduced the counts for Theorem 4.
+
+We also matched every flip-flop in the FPGA netlists of the retimed bucket, compact pair and exact normalization to its RTL state bit (121, 105 and 121, respectively). ABC proved the complete next-state and interface functions equivalent for unrestricted state and inputs. The check covers the pre-route logic and uses cell models from the same tool distribution.
+
+The checker programs, Yosys, solvers and written composition are trusted. The proof ends before placement and routing. It does not establish transmission accuracy. See \file{proof/PROOF.md} and \file{proof/EXTENSIONS.md}.
+
+\sub{Offline cost}
+The original proofs took 13.4 seconds for the bucket and 10.3 for the full bank. Retiming added 8.0 seconds. A monolithic reference comparison timed out after 1,800 seconds, motivating the tree check. The tiny end-to-end miter took 1,669 seconds. Times depend on host contention. All checks run offline.
+
+\chapterline{Benchmark contract and controls}
+\sub{The input distribution}
+The 2.4 GHz spreading table is fixed. We checked the frame checksums of 14 public 125-byte 6LoWPAN frames \cite{lab} and retained their histogram of 3,500 symbols. For each noise level the histogram is shuffled with the same fixed seed. For each chip, transmit $u\in\{-1,1\}$ and form
+\[
+ x=\operatorname{clip}_{B}\!\left(\operatorname{roundEven}
+       \left(A(u+\sigma Z)\right)\right),\qquad A=2^{B-2},\quad Z\sim\mathcal N(0,1).
+\]
+The same simulated normal draws are paired across noise ratios. Our comparison at $\sigma=1$ uses noise with the same standard deviation as the chip amplitude. The faded case scales the entire $\sigma=0.5$ waveform by 0.10 before rounding. Only the traffic histogram comes from a capture. No analog waveform, carrier recovery or RF energy is measured.
+
+The complete 25,973-query corpus includes uniform signed samples, collisions between two strong rows, biased extrema, clean signals, flat ties, last-bit challenges, single-chip impulses and every pair's midpoint with one-unit perturbations. The collision set deliberately delays decisions. Labels are used only to characterize the channel. The signed reference wins 3,499 of 3,500 transmitted labels at $\sigma=1$, but only 1,190 at $\sigma=4$. Hardware equivalence requires agreement with that reference even on these mistakes.
+
+\sub{Comparable hardware}
+\lead{Full and pipeline.} The first baseline uses the same canceled representation, hardwired masks, all 16 count lanes, full 16-bit prefix accumulation and a balanced stable reduction. The pipeline also latches final scores and cuts the reduction after two levels, allowing the next vector to overlap result generation. Both accept one plane per cycle without a drain gap.
+
+\lead{Adaptive controls.} Sign only attaches a perfect-match detector to full evaluation. Separate intervals and diameter use respective safe gap constants 16 and 10. Both pair circuits implement (\ref{eq:tight}) and minimize read count for this order. Exact minimum uses bounded state, a minimum tree and $Q=1$. Retimed controls put the comparison after the prefix register where applicable. These are problem-specific realizations of competitive techniques, not measurements of third-party chips.
+
+\lead{Timing.} Each variable design needs $P$ accepted words and one retirement slot. The pipeline's steady interval is 12 slots and its inclusive single-query latency is 15. Its output may arrive while the next query is being read. We report throughput as clock rate divided by \emph{mean slots}, with saturated requests and a sink that always accepts results. All stalls used in correctness tests are excluded from throughput.
+
+\lead{Arithmetic resources.} At the RTL level every plane supplies sixteen sums of sixteen bits, with 240 binary additions before technology mapping. The folded design also has sixteen shift-add updates, shared detector logic and sixteen translations. The pipeline instead carries full costs and 15 stable tournament comparisons. Logic synthesis may merge or restructure these operators. The engine mappings use zero DSP or block-RAM primitives. Section 18 adds a synchronous memory to six configurations.
+
+\chapterline{What survives implementation?}
+All FPGA numbers include the counter, registers, match logic where present, winner selection and control in the emitted core. We used Yosys \texttt{synth\_ice40} and nextpnr-ice40 on an HX8K-CT256 \cite{yosys,pnr}. Each row below uses the same target, a requested 40 MHz and seeds 1, 2 and 3. The sweep allows timing failures and reports the achieved internal clock estimates. No pin locations or external memory timing were imposed.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Circuit & LUT & FF & Carry & LC & MHz & $\mu{\rm m}^2$ & Reads & M/s\\
+\midrule
+\rawinput tables/hardware.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Reads and rates are for $\sigma=1$. LUT counts are four-input lookup tables. Carries and flip-flops can share packed logic cells (LC). Never add those columns. The area column is an independent typical Nangate45 mapping. M/s means millions of completed decisions per second.}
+
+\sub{How much the comparator costs}
+The bucket uses 36.7\% fewer cells than this pipeline. Its estimated gain is $1.81\times$, falling to 7.5\% over compact pair, which uses fewer reads. All three bucket routes miss 40 MHz. Section 21 introduces a deeper full-score control that reverses the isolated throughput result. Sections 22--26 compare complete interleaved systems.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Circuit & Min MHz & Median & Max MHz & Mean ns & Worst M/s\\
+\midrule
+\rawinput tables/clock.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Extremes describe just three placements. Mean time counts the first occupied slot through the response at $\sigma=1$. Worst rate uses the median clock and the maximum possible issue interval.}
+
+\sub{An independent constraint check}
+A further placement using seed 11 required timing closure, with targets of 32 MHz for the bucket, 48 MHz for the pipeline and 24 MHz for both exact normalization and compact pair. All passed. On the same routed configurations, nextpnr and IceTime's conservative internal check \cite{ice} respectively reported 35.66/39.18, 62.27/61.99, 32.83/32.68 and 29.43/28.80 MHz. These estimates share device data. They do not include an external chip interface or constitute laboratory timing.
+
+\chapterline{When an extra read pays}
+\pic{comparison}{At $\sigma=1$, a shorter combinational path can compensate for extra reads. The marks span the actual seed range. Rate uses median internal timing. Section 16 defines the pin model.}
+
+\sub{Why the fastest reader need not be the fastest engine}
+The full-width pair test reads 2.293 words on average. It finds the stable leader, selects each opponent's threshold and handles priority. Compact pair obtains the same stopping points with 1,479 instead of 2,607 packed cells and raises the rate from 6.36 to 9.07 M/s. The bucket reads 3.022 words, but its shorter feedback path allows 9.75 M/s.
+
+\lead{At one clock the ranking changes.} The bucket consumes 14,076 slots versus 13,383 for exact normalization and 11,525 for compact pair. It needs respective clock ratios above 1.052 and 1.221 to win. At a shared hypothetical 25 MHz the rates are 6.22, 6.54 and 7.59 M/s. At seed 11 the bucket and compact pair yield 8.87 and 8.94 M/s. The bucket leads exact normalization by $1.033\times$.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$Q$ & LUT & FF & Median MHz & Mean planes & M/s\\
+\midrule
+\rawinput tables/buckets.tex
+\bottomrule
+\end{tabular*}
+\tabend
+
+\lead{A negative ablation.} The table holds the original register placement and occupancy encoder fixed. The default $Q=4$ minimizes detector count at the smallest normalized width in the dyadic family. It does not universally maximize rate. At the original register placement $Q=2$ is faster on this input mix. Dropping the sign witness at $Q=4$ saves 147 LUTs and barely changes the read count at $\sigma=1$. On the clean group, however, average reads increase from one to three. At $\sigma=0.25$ the retimed sign-only baseline achieves 20.23 M/s, ahead of the bucket's 19.60 M/s.
+
+\chapterline{Distribution and worst case}
+\pic{reads}{Accepted 32-bit words per decision. A clean sign match is easy for every shortcut. The middle regimes distinguish the rules. A last-bit-only difference defeats all of them.}
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Input & Queries & Pair & Bucket & p95 & Full \% & M/s & Pin pJ\\
+\midrule
+\rawinput tables/sensitivity.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Pair and Bucket are mean plane counts. The remaining columns describe the bucket. p95 includes the retirement slot. Full is the percentage reaching the last plane. The first five rows give $\sigma$ at fixed gain. The complete distributions and three additional stress groups accompany the source.}
+
+\sub{The actual crossover}
+Let $f_b,f_p$ be feasible bucket and pipeline clocks. The bucket has the greater sustained rate exactly when
+\[
+ \mathrm{E}[P]<B\,f_b/f_p-1 .
+\]
+For the median clock estimates this gives 6.29 planes. Uniform random data are close to that boundary. Two comparable signals, biased extrema and adversarial ties favor the pipeline. A full-depth decision costs 13 slots versus the pipeline's interval of 12. At their own median clocks the rates are 3.02 and 5.38 million decisions per second. The worst case must be provisioned even if infrequent.
+
+\chapterline{Switching and a bounded claim}
+We simulated each mapped network using settled values immediately before active clock edges. The tracer decodes actual FPGA LUT truth tables, carry gates and clock enables, or the mapped standard-cell Boolean functions. Every response, ready indication and accepted address is checked against the test sequence. Primary-input changes are counted at their sinks. Clocks are counted separately. Groups run back-to-back. The first slot of each group can contain residual transitions of the preceding one. This effect is most relevant for the smallest groups.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{FPGA transitions} & \multicolumn{4}{c}{Standard-cell pin model (pJ)}\\
+Circuit & Nets & Sinks & Clocks & Data & Clock & Total & $+5$ fF\\
+\midrule
+\rawinput tables/activity.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Means per decision at $\sigma=1$. Nets count changing signals with mapped sinks. Sinks weight these changes by the number of cell input pins driven. Clocks count both edges at each flip-flop clock pin. The two technologies have separate netlists.}
+
+\sub{A reproducible energy component}
+The second mapping uses the public, non-manufacturable Nangate45 research library \cite{lib}. The typical file specifies 1.10 V and $25^\circ$C. Yosys maps flip-flops explicitly and ABC maps the remaining logic. With $N_l$ transitions on input pin $l$ of nominal capacitance $C_l$, we estimate
+\[
+ E_{\rm pins}=\tfrac{1}{2}V^2\sum_l C_l N_l .
+\]
+The sum includes clock pins at two transitions per occupied slot. The last column adds 5 fF per sink as a sensitivity test, not a routing extraction. The source also computes a 1 fF case. Neither model includes internal cell energy, wire capacitance from layout, glitches, clock distribution, memories, I/O pads or leakage. These numbers cannot be read as total energy, bounds on it or measured FPGA power.
+
+\sub{Do not overread a small difference}
+The bucket changes 64.1\% fewer FPGA sink inputs than the pipeline but 3.6\% more than compact pair. For a per-word energy $e$ in pJ, compare $E_{\rm pins}+e\,\mathrm{E}[P]$. Among bucket, exact normalization and full-width pair the cheapest changes at 1.726 and 3.530 pJ/word in that order. Adding compact pair changes the result. Its 9.79 pJ and 2.293 words beat the bucket's 9.73 pJ and 3.022 words for $e>0.090$ pJ/word, and it dominates the other two throughout. A pin gap below 1\% is too small to support a physical efficiency claim.
+
+\chapterline{Input layout changes the result}
+Our plane-resident interface requests word $t$ containing bit $B-1-t$ from every chip, with $t=0$ first. When the source honors the handshake without speculation, 3.022 accepted words carry 96.7 bits on average at $\sigma=1$, versus 384 for the full bank. An eager one-word lookahead can raise this to 4.022 words. A cache line or a memory that always returns the entire vector can eliminate all physical traffic savings.
+
+\pic{streams}{An end-to-end counterfactual with the original serialized chips. One architecture uses the arrival time for arithmetic. The other retains the full vector, then reads planes. The comparison includes conversion and control.}
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Circuit & LUT & FF & LC & MHz & Slots & M/s & Pin pJ\\
+\midrule
+\rawinput tables/streaming.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{All three take 32 signed 12-bit words. A single query buffer uses 384 data flip-flops, an address counter and 32 plane selectors. No overlap of loading with processing is assumed for either buffered variant. Inputs and traffic use the same $\sigma=1$ cases.}
+
+\sub{A direct stream is a different competitor}
+The direct baseline updates 16 masked sums on the fly, then uses a pipelined minimum. It overlaps the next vector with the final reduction. It reaches about 2.58 million decisions per second under saturation. The buffered bucket reaches 1.07 million, below even the buffered pipeline. The bucket's pin estimate is lower in this particular implementation, but the buffer and ungated clock load consume much of the advantage. The direct baseline also needs fewer packed cells.
+
+At the 2 Mchip/s air rate, a single radio channel produces just 62,500 such symbols per second \cite{ti}. Peak computational throughput by itself is unlikely to justify replacement. A realistic evaluation must measure the idle clock policy and include the analog, synchronization and memory subsystems.
+
+\input{source.tex}
+\input{supply.tex}
+\chapterline{Transfer and observation order}
+\sub{Growing word length}
+The same masks were generated at two additional input widths. Amplitude tracks the input range. These are single-seed checks using the same 40 MHz sweep policy. $Q=4$ and the six-bit raw encoding are unchanged. Only the counter grows in the retimed design.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrr@{}}
+\toprule
+Bits & Circuit & LUT & FF & LC & MHz & Slots & M/s\\
+\midrule
+\rawinput tables/widths.tex
+\bottomrule
+\end{tabular*}
+\tabend
+
+\sub{A small exact vector retrieval task}
+We used 1,797 real $8\times8$ grayscale images \cite{digits}. For each digit, the 20 highest mean pixels in the first 900 examples define a prototype, with stable lower-position ties. The other 897 queries have pixel values centered by subtracting 8 and represented as signed five-bit integers. The classifier maximizes a bipolar dot product. Its prototype norms are equal, so it also minimizes exact squared Euclidean distance. Two always-positive coordinates drop out. $W=18$, $H=11$. Again the compiler selects $Q=4$.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Circuit & LUT & FF & LC & MHz & Slots & M/s & Pin pJ\\
+\midrule
+\rawinput tables/transfer.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{These are original-placement designs and single-seed timing. The reference predicts 704 of 897 labels and has 13 tied maxima. The RTL reproduced the reference decisions, including the errors. No classifier-quality advantage is claimed.}
+
+The bucket reaches the final plane on 487 of 897 queries. It uses fewer flip-flops but the same packed-cell count as the full bank, has higher pin charging and runs slower. This short-word task is a counterexample to unconditional efficiency.
+
+\sub{What if the machine could choose the next plane?}
+Let $j$ be the true winner. Omitting bit weight $2^b$ consumes $2^b(\delta_{ib}+h_{ji})$ of the budget $C_i-C_j-\ind{i<j}$ for each competitor, where $\delta_{ib}$ is the observed count difference $c_i-c_j$ for that bit. Maximizing omissions under all budgets gives a hindsight lower bound. It knows the input, so it is not an implementable schedule.
+
+On 64 held-out examples per radio group, a policy trained to choose the second address from a sign-error count chose descending order in every bin. The hindsight mean for faded data was 3.125 instead of 3.422 reads. On 256 image queries, switching the second read reduced 3.570 to 3.523 versus a 3.508 hindsight limit. Such small gains must pay for irregular addressing. These are software order experiments only.
+
+\input{parallel.tex}
+\chapterline{What to build next}
+\sub{Use the observable as a compiler boundary}
+The method is useful when an application really discards its scores. If an interface must return confidence, absolute correlation, a soft output for a downstream decoder or a complete top-$k$ list, erasing the origin is generally invalid. Even the winning score cannot be reconstructed from the retained state. The compiler should check that output contract before applying the transformation.
+
+The reusable construction is to bound the movement of a \emph{difference}, keep unresolved differences exact modulo a common translation, and approximate only the witness needed for safe elimination. This suggests future experiments on other affine banks whose digitwise relative motion is bounded. The present implementation requires equal positive counts and fixed masks. It supplies no proof for floating logits, learned representations, arbitrary vector stores or nonlinear normalized correlations.
+
+\sub{Commercial interpretation}
+A realistic entry point is specialized FPGA or ASIC IP for many repeated, already buffered decisions with fixed codebooks. A receiver vendor would need traces in the intended numeric range, an accessible bit-plane data path and an application that values exact stable decisions. The 802.15.4 block alone has modest line-rate demand. A newly added transpose or a need for analog correlation estimates can remove the business case.
+
+A useful next experiment is a paired board test with unmodified chip samples and measured rail energy. Include direct streaming, deep full evaluation, full-width pair and both response orders. Measure conversion, storage, load, idle intervals and the latency tail. A pilot makes sense where the data layout and demand for concurrent exact decisions already fit.
+
+\sub{Reproducing the evidence}
+Start with \file{tests/wave.py}. The trace in Figure 1 begins with words \file{55c568bb}, \file{7dd6e400} and \file{f8ebb27d}. Icarus reports bases 0, 12 and 8. It returns index 3 without seeing nine more words. An independent full evaluation has best and second scores 23,443 and 11,133. The next vector is an all-zero tie and uses every word.
+
+See \file{REPRODUCE.md} for CAD versions and commands. The original 29 engines, six source systems and three tiny designs are followed by two more cores and six additional memory systems. The archive contains the solver inputs and implementation evidence. The formal checks run offline. The deployed hardware needs no proof processor.
+
+\paneltext{\lead{Conclusion.} The output contract can remove arithmetic state even on hard inputs. The number of saved reads depends on the data, and translating those savings into throughput depends on the cost of the certificate and the interface.}
+
+\clearpage
+\begingroup\linespread{1.0}\small
+\renewcommand{\refname}{\sffamily Selected references and inputs}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+\bibitem{shew} J. R. Shewchuk. \href{https://doi.org/10.1007/PL00009321}{Adaptive precision floating-point arithmetic and fast robust geometric predicates}. Discrete \& Computational Geometry, 1997.
+\bibitem{pion} G. Melquiond and S. Pion. \href{https://archive.numdam.org/articles/10.1051/ita\%3A2007005/}{Formally certified floating-point filters for homogeneous geometric predicates}. RAIRO, 2007.
+\bibitem{ali} M. Alidina et al. \href{https://www.cs.columbia.edu/~CS4823/handouts/alidina-low-power-TVLSI-94.pdf}{Precomputation-based sequential logic optimization for low power}. IEEE Transactions on VLSI Systems, 1994.
+\bibitem{benini} L. Benini, E. Macii, M. Poncino and G. De Micheli. \href{https://si2.epfl.ch/demichel/publications/archive/1998/CADICSvol17iss3Mar98pg220.pdf}{Telescopic units}. IEEE TCAD, 1998.
+\bibitem{boker} U. Boker and T. A. Henzinger. \href{https://lmcs.episciences.org/1104}{Exact and approximate determinization of discounted-sum automata}. LMCS, 2014. See the construction using recoverable gaps.
+\bibitem{bansal} S. Bansal and M. Y. Vardi. \href{https://www.cs.rice.edu/~sb55/TACAS2019/Tacas2019.pdf}{Safety and co-safety comparator automata}. TACAS, 2019.
+\bibitem{viterbi} \href{https://aiichironakano.github.io/phys516/Lou-Viterbi-SPM95.pdf}{Implementing the Viterbi algorithm}. IEEE Signal Processing Magazine, 1995.
+\bibitem{gap} I. Verbovskyi and V. Zhabin. \href{https://doi.org/10.20535/2786-8729.8.2026.356182}{A method for accelerating perceptron computations on FPGA based on online arithmetic for convolutional neural networks}. Information, Computing and Intelligent Systems, 2026, pp.~42--43.
+\bibitem{opt} \href{https://ieeexplore.ieee.org/document/550457/}{The least stringent sufficient condition on the optimality of suboptimally decoded codewords}. IEEE record 550457.
+\bibitem{partial} \href{https://patents.google.com/patent/WO2007011469A1/en}{WO2007011469A1}. Partial-chip reception and receiver power control.
+\bibitem{zig} \href{https://patents.google.com/patent/US8107513B2/en}{US8107513B2}. Differential detection with 802.15.4 sequence symmetries.
+\bibitem{vq} W. J. Hwang, W. K. Wei and Y. J. Yeh. \href{https://scholar.lib.ntnu.edu.tw/en/publications/fpga-implementation-of-full-search-vector-quantization-based-on-p-2/}{FPGA implementation of full-search vector quantization based on partial distance search}.
+\bibitem{bitnn} \href{https://ieeexplore.ieee.org/document/10609723/}{BitNN}. A bit-serial accelerator for nearest-neighbor search in point clouds.
+\bibitem{mips} H. Li, T. N. Chan, M. L. Yiu and N. Mamoulis. \href{https://www4.comp.polyu.edu.hk/~csmlyiu/conf/SIGMOD17_fexipro.pdf}{FEXIPRO}. Exact inner-product retrieval for recommender systems. SIGMOD, 2017.
+\bibitem{match} \href{https://pubmed.ncbi.nlm.nih.gov/18390361/}{Fast full-search equivalent template matching by enhanced bounded correlation}. IEEE Transactions on Image Processing.
+\bibitem{cse} S. Tridgell et al. \href{https://phwl.org/assets/papers/ternary_trets19.pdf}{Unrolling ternary neural networks}. ACM TRETS.
+\bibitem{finn} Y. Umuroglu et al. \href{https://cel.eng.sydney.edu.au/wp-content/uploads/2019/01/bnn_fpga17.pdf}{FINN}. Binarized neural network inference, FPGA 2017.
+\bibitem{bitfair} \href{https://arxiv.org/abs/2607.05445}{BitFair}. Learnable early termination and adaptive bit ordering. Preprint.
+\bibitem{prune} \href{https://arxiv.org/abs/2204.03227}{Accelerating attention through gradient-based learned runtime pruning}. Preprint.
+\bibitem{ti} Texas Instruments. \href{https://www.ti.com/lit/ds/symlink/cc2420.pdf}{CC2420 data sheet}, SWRS041C. See the chip mapping and demodulator sections.
+\bibitem{cousot} P. Cousot and R. Cousot. \href{https://www.di.ens.fr/~cousot/COUSOTpapers/POPL77.shtml}{Abstract interpretation}. POPL, 1977.
+\bibitem{aa} J. Stolfi et al. \href{https://www.ic.unicamp.br/~stolfi/EXPORT/projects/affine-arith/Welcome.html}{Affine Arithmetic Project}. Self-validated computation with correlations.
+\bibitem{ibp} S. Gowal et al. \href{https://arxiv.org/abs/1810.12715}{On the effectiveness of interval bound propagation for training verifiably robust models}. Preprint, 2018.
+\bibitem{trees} H. Buhrman and R. de Wolf. \href{https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf}{Complexity measures and decision tree complexity}. Survey.
+\bibitem{vericert} Y. Herklotz et al. \href{https://github.com/ymherklotz/vericert}{Vericert}. Formally verified high-level synthesis.
+\bibitem{lab} IMICT FEI STU. \href{https://sites.google.com/view/benderisthegreatest/ddc-en/sdrlab-en}{Software-Defined Radio Laboratory}, 2023/24. IEEE 802.15.4 ping capture.
+\bibitem{yosys} YosysHQ. \href{https://github.com/YosysHQ/yosys}{Yosys} and \href{https://yosyshq.readthedocs.io/projects/yosys/en/0.46/cmd/sat.html}{SAT pass documentation}. Runs used Yosys 0.72+2.
+\bibitem{pnr} YosysHQ. \href{https://github.com/YosysHQ/nextpnr}{nextpnr}, timing-driven FPGA place and route.
+\bibitem{ice} YosysHQ. \href{https://github.com/YosysHQ/icestorm}{Project IceStorm}. Independent timing tool for iCE40 designs.
+\bibitem{lib} OpenROAD. \href{https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/master/flow/platforms/nangate45/README.md}{Nangate45 platform}, typical Liberty file. Research-only technology model.
+\bibitem{digits} E. Alpaydin and C. Kaynak. \href{https://doi.org/10.24432/C50P49}{Optical Recognition of Handwritten Digits}. UCI, 1998. CC BY 4.0. We used the \href{https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/data/digits.csv.gz}{scikit-learn 1.8.0 subset}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,69 @@
+\chapterline{Which prefixes are interchangeable?}
+Fix the depth. The unknown suffix $u$ lies in the integer box $[0,D-1]^n$. Let $f_P(u)$ be the returned index. Call a row \emph{possible} if it wins on at least one suffix. Its best completion is particularly simple. For row $j$, put zeros on $A_j$ and $D-1$ elsewhere. This maximizes \emph{all} pairwise advantages for $j$ at once. Hence $j$ is possible exactly when
+\begin{equation}
+ D(P_i-P_j)+h_{ji}(D-1)\ge\ind{i<j}\quad \text{for all }i\ne j.
+ \label{eq:possible}
+\end{equation}
+This differs from the forced decision in (\ref{eq:tight}) only in the choice of corner. In particular a mathematical survivor of a conservative hardware test may already be impossible.
+
+\sub{Theorem 3. Exact information at a cut}
+Two prefixes have identical output functions on the entire suffix box if and only if their possible rows and the relative prefix costs among those rows agree. Equivalently, their signatures coincide, where
+\[
+  s_i(P)=\begin{cases}
+   P_i-\min_\ell P_\ell & i\text{ is possible},\\
+   \bot & \text{otherwise}.
+  \end{cases}
+\]
+\textit{Proof.} The zero suffix selects a minimum, so a possible row attains the origin. Equal signatures preserve every comparison among possible rows. Conversely, identical functions have the same image. Connect adjacent suffixes by changing one coordinate by one unit. If the label changes from $i$ to $j$, the integer difference $C_i-C_j$ changes by at most one. For $i<j$ it must cross from 0 to 1. For $i>j$ it crosses from $-1$ to 0. Subtract the known suffix contribution at either endpoint. This determines $D(P_i-P_j)$ exactly. The box is connected, so paths through it link all possible labels. Summing these differences recovers all relative costs. A singleton needs only its label. \hfill\rule{.8ex}{.8ex}
+
+\pic{states}{Three one-chip masks with equal prefixes. Here $C_i=u_i$, $D=4$ and $u_2=2$. Outlined neighbors suffice to recover both independent cost differences. The lower index wins each tie.}
+The \href{https://www.cs.cmu.edu/~bryant/pubdir/ieeetc86.pdf}{residual-function principle} is familiar from decision diagrams. The arithmetic characterization here permits testing equivalence without listing completions. It uses discrete adjacency and stable ties. A related normalization principle appears in the \href{https://elizabeth-baldwin.me.uk/papers/PMAlanguages.pdf\#page=17}{demand correspondence literature}.
+
+For the small bank we checked the theorem independently. At depth one there are 64 prefixes and 37 different answer functions. At depth two there are 4,096 prefixes and 28 functions. Exhaustive signed evaluation and the arithmetic signatures give identical partitions in both cases.
+
+\chapterline{A 44-bit information limit}
+\sub{Theorem 4. The worst cut of the radio decision}
+Consider a deterministic machine reading complete planes once in descending order, with the depth supplied and all other information about the past in its state. It has no rereads, outside timing channel, early partial output or source feedback. It can retire a forced answer. Allow unrestricted logic. Exactly 44 bits of prefix information suffice in the worst case.
+
+\textit{Argument.} Distinct nonconstant suffix functions cannot share a state. Equality of functions is preserved by restricting the next plane, so their classes also give valid states. Use Theorem 3 to count signatures. When two rows are possible, (\ref{eq:possible}) implies $|P_i-P_j|<h_{ij}$. Each present entry is thus between 0 and 9.
+
+Split the 16 rows into two halves and pair $i$ with $i+8$. In the complete vector of normalized gaps, each half has the same sum, divisible by four. The first fact follows from every column having four ones in each half. All eight pair differences also share a parity, since both members agree on even chips and differ on odd chips.
+
+\lead{Upper count.} Assign a gap or absence to each row. Enforce a present zero, the pairwise bounds, common parity on complete pairs, the sum residue on complete halves and compatible implied parities when every pair is represented. Ignore remaining restrictions. The resulting upper count, allowing overcount of ambiguous parity cases, is $11{,}454{,}472{,}328{,}695$.
+
+\lead{Lower count.} Further require one absence in each half and at least one complete pair. Each of the $9{,}741{,}356{,}627{,}918$ such patterns is realizable at $t=8$, $D=16$. Fill missing entries with 10 or 11 to meet the parity constraints. Use a wholly absent pair if necessary to make both sums even. Raise one missing entry per half by an even amount to reach the same multiple of four, at most 88. These entries are impossible. Every present row wins at its favorable corner since $D>H$.
+
+To realize those gaps as input data, shift the first 14 chip prefixes away from 128 by inverting an independent 14-by-14 submatrix of the row differences over the rationals. The checked matrix maps an integer generating set for the constrained gaps to integers. Its row bounds limit each shift to 88 in magnitude. This constructs legal eight-bit prefixes. The full matrix, basis check, counting rules and witnesses are in \file{proof/STATES.md} and \file{results/states.json}.
+
+\sub{Checking the enumeration}
+The first counter fixes row 0 at zero. It assigns pairs, intersects remaining gap intervals and merges partial assignments with identical constraints. Cyclic shifts and half exchange act transitively. If $z$ entries are zero, weighting by $16/z$ counts all choices of anchor exactly. An unanchored second count intersects compatibility sets and reproduces both bounds by parity. An independent review also reproduced the zero histogram.
+
+The upper count can include impossible or multiply counted patterns. For the lower count each word fixes its parity and has at least two possible winners. No early retirement can avoid distinguishing them.
+
+\paneltext{$2^{43}<9{,}741{,}356{,}627{,}918\le\text{worst class count}\le11{,}454{,}472{,}328{,}695<2^{44}$.\par
+The bit width is determined even though the exact class count is not. A 44-bit dense index may cost an impractical amount of decoding logic. The original hardware uses 64 lane bits and the retimed hardware uses 96, before control.}
+
+\input{minimal.tex}
+\chapterline{Minimum reads with bounded state}
+The bucket engine deliberately waits longer than the earliest safe stopping point. A fair challenge is whether the exact prefix test can also discard absolute costs. It can. We built a second design, called \emph{compact pair} below, after evaluating the full-width comparator. It reuses exact normalization with $Q=1$. At every step one live lane has $g=0$. A dead lane is encoded as 15 and each live lane has $0\le g<10$.
+
+\sub{Eliminate a dynamic choice of leader}
+For $r>0$ define
+\[
+ \theta_{ji}(r)=h_{ji}-\left\lfloor
+       \frac{h_{ji}-\ind{i<j}}{2^r}\right\rfloor,\qquad
+ e_j=\bigwedge_{i\ne j}\bigl(g_i\ge\theta_{ji}(r)\bigr).
+\]
+Each threshold is positive and at most $H$. Hence dead lanes pass automatically. If $e_j$ holds, \emph{every other lane is positive}. The required zero must be at $j$. No leader selection is necessary to compute the stopping signal $\bigvee_j e_j$.
+
+Conversely, a forced winner is the zero-suffix winner. Its every live rival must meet (\ref{eq:tight}), and no dead lane can win on any suffix. Thus the detector stops at the first forced prefix. This argument also covers the perfect sign shortcut without a separate sign-pattern register. At $r=0$ multiple zeros are possible and the usual priority circuit completes the decision.
+
+\sub{Synthesize a shared set of tests}
+For fixed opponent $i$, each predicate depends only on its gap and the number of digits seen. The threshold decreases or stays fixed as the computation advances. The compiler emits a fixed comparator for the initial threshold and one gated comparison at each strict decrease. Identical schedules on the same opponent share a wire. The 240 ordered comparisons become 104 distinct Boolean tests before synthesis. They feed 16 conjunctions and a final OR.
+
+For example, at distance eight a higher-priority competitor requires gaps of 8, 8, 7 and 5 with respectively 4, 3, 2 and 1 planes remaining. The lower-priority competitor requires 8, 7, 6 and 4. The difference matters for exact ties near completion.
+
+\pic{compact}{The compact pair engine has no full score or stored sign flags. Each shared predicate tests one opponent at a time-dependent threshold. The separate zero selector supplies a stable final index.}
+
+\sub{Independent validation}
+The checker binds the existing count, trim, advance and priority logic to the previously checked exact-minimum design. A new SAT miter confronts all 16 predicate outputs directly with the scaled suffix inequalities, for every legal tuple and $1\le t<12$. Another checks the controller. The result preserves the winning index and the minimum permitted read count under the specified observation order. No assertion of minimum area, delay or switching follows from this read guarantee.

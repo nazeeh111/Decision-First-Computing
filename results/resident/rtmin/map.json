@@ -1,0 +1,15 @@
+{
+  "cells": {
+    "SB_CARRY": 335,
+    "SB_DFF": 2,
+    "SB_DFFE": 4,
+    "SB_DFFESR": 124,
+    "SB_LUT4": 1078,
+    "SB_RAM40_4K": 2
+  },
+  "command": "read_verilog rtl/rtmin.v rtl/resident.v; chparam -set FIXED 0 resident; synth_ice40 -top resident -json work/source/rtmin/net.json; check -assert; stat",
+  "core": "514506a6db121963b3b02e942ab09d2daa47a699e9aba112f3127db4fac735cd",
+  "net": "92824bf22da75ee2c34e50ca81f5540d17f2bff1b7bec5b11d63ebc67a824725",
+  "seconds": 255.317,
+  "source": "29bed16ab745c36876d4ef5bb5adb9a0a95cb5b580bfd73763c82355cb24987e"
+}

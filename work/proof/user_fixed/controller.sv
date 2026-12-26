@@ -1,0 +1,90 @@
+module df_digit(input [5:0] word,input [0:0] first,output [5:0] costs,output [2:0] perfect);
+  assign costs = $anyseq;
+  assign perfect = $anyseq;
+endmodule
+module df_full(input [23:0] prior,input [5:0] costs,input [2:0] pos,output [23:0] updated,output [0:0] settled,output [1:0] winner);
+  assign updated = $anyseq;
+  assign settled = $anyseq;
+  assign winner = $anyseq;
+endmodule
+module check(input clk, input rst, input valid, input [5:0] word,
+    output ready, output [2:0] addr, output reg done, output reg [1:0] winner);
+  reg [5:0] data;
+  reg pending;
+  reg [2:0] pos;
+  reg [23:0] prior;
+  wire [5:0] costs;
+  wire [2:0] perfect;
+  wire [23:0] updated;
+  wire settled;
+  wire [1:0] best;
+  wire first = pos == 0;
+  wire last = pos == 3'd6;
+  df_digit counts(data,first,costs,perfect);
+  df_full step(prior,costs,pos,updated,settled,best);
+  wire bypass = 1'b0;
+  wire retire = pending && (last || settled || bypass);
+  wire [1:0] decision = bypass ? (perfect[0] ? 2'd0 : perfect[1] ? 2'd1 : 2'd2) : best;
+  assign ready = !rst;
+  assign addr = pending ? (last ? 3'd0 : pos + 3'd1) : pos;
+  always @(posedge clk) begin
+    if (rst) begin
+      pending <= 0;
+      pos <= 0;
+      prior <= 0;
+    end else begin
+      pending <= valid && ready;
+      if (valid && ready) data <= word;
+      if (pending) begin
+        pos <= retire ? 3'd0 : pos + 3'd1;
+        prior <= retire ? 24'd0 : updated;
+      end
+    end
+  end
+  always @(posedge clk) begin
+    done <= !rst && retire;
+    if (retire) winner <= decision;
+  end
+
+  wire sign_ok = 1'b0;
+  wire expected_stop = pending && (sign_ok || settled || (pos == 6));
+  wire [1:0] picked = sign_ok ? (perfect[0] ? 2'd0 : perfect[1] ? 2'd1 : perfect[2] ? 2'd2 : 2'd0) : best;
+  wire [2:0] request = (pending && pos == 6) ? 0 : (pos + pending);
+  reg was_rst, was_fire, was_stop, was_pending;
+  reg [5:0] saved_word;
+  reg [1:0] saved_pick;
+  reg [2:0] saved_pos;
+  reg [23:0] saved_prior, saved_next;
+  always @(posedge clk) begin
+    was_rst <= rst;
+    was_fire <= valid && ready;
+    was_stop <= expected_stop;
+    was_pending <= pending;
+    saved_word <= word;
+    saved_pick <= picked;
+    saved_pos <= pos;
+    saved_prior <= prior;
+    saved_next <= updated;
+  end
+  always @* begin
+    assert(first == (pos == 0));
+    assert(ready == (!rst));
+    assert(addr == request);
+    if (was_rst) begin
+      assert(!pending && !done && prior==0 && pos==0);
+    end else begin
+      assert(pending == was_fire);
+      if (pending) assert(data == saved_word);
+      assert(done == was_stop);
+      if (done) begin
+        assert(winner == saved_pick);
+        assert(prior==0 && pos==0);
+      end else if (was_pending) begin
+        assert(prior == saved_next);
+        if (saved_pos < 6) assert(pos == saved_pos + 1);
+      end else begin
+        assert(prior == saved_prior && pos == saved_pos);
+      end
+    end
+  end
+endmodule

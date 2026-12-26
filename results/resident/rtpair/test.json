@@ -1,0 +1,95 @@
+{
+  "bus_checked": true,
+  "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+  "core": "d5643d9dddb8f5d48f9c22391fdce3de167f68dd4dc3f3ef2bf6a747eee9ddd4",
+  "cycles": 3963,
+  "groups": {
+    "biased": {
+      "n": 16,
+      "reads": 135,
+      "slots": 142,
+      "useful": 126
+    },
+    "clean": {
+      "n": 16,
+      "reads": 32,
+      "slots": 32,
+      "useful": 16
+    },
+    "collision": {
+      "n": 16,
+      "reads": 170,
+      "slots": 172,
+      "useful": 156
+    },
+    "directed": {
+      "n": 16,
+      "reads": 192,
+      "slots": 208,
+      "useful": 192
+    },
+    "faded": {
+      "n": 16,
+      "reads": 76,
+      "slots": 76,
+      "useful": 60
+    },
+    "lsb": {
+      "n": 16,
+      "reads": 192,
+      "slots": 208,
+      "useful": 192
+    },
+    "noise100": {
+      "n": 16,
+      "reads": 57,
+      "slots": 57,
+      "useful": 41
+    },
+    "noise200": {
+      "n": 16,
+      "reads": 78,
+      "slots": 78,
+      "useful": 62
+    },
+    "noise25": {
+      "n": 16,
+      "reads": 32,
+      "slots": 32,
+      "useful": 16
+    },
+    "noise400": {
+      "n": 16,
+      "reads": 91,
+      "slots": 91,
+      "useful": 75
+    },
+    "noise50": {
+      "n": 16,
+      "reads": 42,
+      "slots": 42,
+      "useful": 26
+    },
+    "tie": {
+      "n": 16,
+      "reads": 192,
+      "slots": 208,
+      "useful": 192
+    },
+    "uniform": {
+      "n": 16,
+      "reads": 107,
+      "slots": 108,
+      "useful": 92
+    }
+  },
+  "model": "b88a49d86c6146078139c73c986b4a7a89f9c9424e271555d9ac9317e07c6256",
+  "queries": 208,
+  "schedule": "5be8b51a1b3178bd65cd34e6c6e46d9647a2b13f4790b4638b3a99e1f6dcbc1e",
+  "seconds": 9.413,
+  "source": "29bed16ab745c36876d4ef5bb5adb9a0a95cb5b580bfd73763c82355cb24987e",
+  "status": "PASS",
+  "stim": "191b84076cb078795ff6e07141b637d2901f7769dfbb4ba53653ea81657cb87d",
+  "stimulus": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2",
+  "tb": "ba076bae45e4a341f19dc8dd5b6e5308a6b84124378ca88458319a9eb1ab7fab"
+}

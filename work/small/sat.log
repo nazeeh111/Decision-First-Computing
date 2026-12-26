@@ -1,0 +1,650 @@
+
+-- Running command `read_verilog -formal -sv proof/tiny_miter.sv; prep -top miter -flatten; memory_map; opt; check -assert; sat -seq 6 -prove-skip 5 -prove ok 1 -verify -show x,t,truth,a_done,b_done,a_w,b_w' --
+
+1. Executing Verilog-2005 frontend: proof/tiny_miter.sv
+Parsing formal SystemVerilog input from `proof/tiny_miter.sv' to AST representation.
+Generating RTLIL representation for module `\a_df_digit'.
+Generating RTLIL representation for module `\a_df_full'.
+Generating RTLIL representation for module `\a_core'.
+Generating RTLIL representation for module `\b_df_digit'.
+Generating RTLIL representation for module `\b_df_update'.
+Generating RTLIL representation for module `\b_df_resolve'.
+Generating RTLIL representation for module `\b_core'.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \b_core
+Used module:         \b_df_resolve
+Used module:         \b_df_update
+Used module:         \b_df_digit
+Used module:     \a_core
+Used module:         \a_df_full
+Used module:         \a_df_digit
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \b_core
+Used module:         \b_df_resolve
+Used module:         \b_df_update
+Used module:         \b_df_digit
+Used module:     \a_core
+Used module:         \a_df_full
+Used module:         \a_df_digit
+Removed 0 unused modules.
+Mapping positional arguments of cell miter.candidate (b_core).
+Mapping positional arguments of cell miter.refbank (a_core).
+Mapping positional arguments of cell b_core.resolve (b_df_resolve).
+Mapping positional arguments of cell b_core.step (b_df_update).
+Mapping positional arguments of cell b_core.counts (b_df_digit).
+Mapping positional arguments of cell a_core.step (a_df_full).
+Mapping positional arguments of cell a_core.counts (a_df_digit).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proof/tiny_miter.sv:155$proc$169 in module b_core.
+Marked 1 switch rules as full_case in process $proof/tiny_miter.sv:55$proc$49 in module a_core.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 7 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\miter.$proof/tiny_miter.sv:188$proc$268'.
+  Set init value: \owed = 1'0
+Found init rule in `\miter.$proof/tiny_miter.sv:188$proc$267'.
+  Set init value: \error = 1'0
+Found init rule in `\miter.$proof/tiny_miter.sv:179$proc$266'.
+  Set init value: \seen = 1'0
+Found init rule in `\miter.$proof/tiny_miter.sv:178$proc$265'.
+  Set init value: \t = 3'000
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~11 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\miter.$proof/tiny_miter.sv:188$proc$268'.
+Creating decoders for process `\miter.$proof/tiny_miter.sv:188$proc$267'.
+Creating decoders for process `\miter.$proof/tiny_miter.sv:179$proc$266'.
+Creating decoders for process `\miter.$proof/tiny_miter.sv:178$proc$265'.
+Creating decoders for process `\miter.$proof/tiny_miter.sv:189$proc$191'.
+     1/4: $0\owed[0:0]
+     2/4: $0\error[0:0]
+     3/4: $0\saved[1:0]
+     4/4: $0\seen[0:0]
+Creating decoders for process `\b_core.$proof/tiny_miter.sv:169$proc$175'.
+     1/1: $0\winner[1:0]
+Creating decoders for process `\b_core.$proof/tiny_miter.sv:155$proc$169'.
+     1/4: $0\pending[0:0]
+     2/4: $0\data[5:0]
+     3/4: $0\pos[1:0]
+     4/4: $0\prior[11:0]
+Creating decoders for process `\a_core.$proof/tiny_miter.sv:69$proc$55'.
+     1/1: $0\winner[1:0]
+Creating decoders for process `\a_core.$proof/tiny_miter.sv:55$proc$49'.
+     1/4: $0\pending[0:0]
+     2/4: $0\data[5:0]
+     3/4: $0\pos[1:0]
+     4/4: $0\prior[19:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\miter.\t' using process `\miter.$proof/tiny_miter.sv:189$proc$191'.
+  created $dff cell `$procdff$323' with positive edge clock.
+Creating register for signal `\miter.\seen' using process `\miter.$proof/tiny_miter.sv:189$proc$191'.
+  created $dff cell `$procdff$324' with positive edge clock.
+Creating register for signal `\miter.\saved' using process `\miter.$proof/tiny_miter.sv:189$proc$191'.
+  created $dff cell `$procdff$325' with positive edge clock.
+Creating register for signal `\miter.\error' using process `\miter.$proof/tiny_miter.sv:189$proc$191'.
+  created $dff cell `$procdff$326' with positive edge clock.
+Creating register for signal `\miter.\owed' using process `\miter.$proof/tiny_miter.sv:189$proc$191'.
+  created $dff cell `$procdff$327' with positive edge clock.
+Creating register for signal `\b_core.\winner' using process `\b_core.$proof/tiny_miter.sv:169$proc$175'.
+  created $dff cell `$procdff$328' with positive edge clock.
+Creating register for signal `\b_core.\done' using process `\b_core.$proof/tiny_miter.sv:169$proc$175'.
+  created $dff cell `$procdff$329' with positive edge clock.
+Creating register for signal `\b_core.\prior' using process `\b_core.$proof/tiny_miter.sv:155$proc$169'.
+  created $dff cell `$procdff$330' with positive edge clock.
+Creating register for signal `\b_core.\pos' using process `\b_core.$proof/tiny_miter.sv:155$proc$169'.
+  created $dff cell `$procdff$331' with positive edge clock.
+Creating register for signal `\b_core.\data' using process `\b_core.$proof/tiny_miter.sv:155$proc$169'.
+  created $dff cell `$procdff$332' with positive edge clock.
+Creating register for signal `\b_core.\pending' using process `\b_core.$proof/tiny_miter.sv:155$proc$169'.
+  created $dff cell `$procdff$333' with positive edge clock.
+Creating register for signal `\a_core.\winner' using process `\a_core.$proof/tiny_miter.sv:69$proc$55'.
+  created $dff cell `$procdff$334' with positive edge clock.
+Creating register for signal `\a_core.\done' using process `\a_core.$proof/tiny_miter.sv:69$proc$55'.
+  created $dff cell `$procdff$335' with positive edge clock.
+Creating register for signal `\a_core.\prior' using process `\a_core.$proof/tiny_miter.sv:55$proc$49'.
+  created $dff cell `$procdff$336' with positive edge clock.
+Creating register for signal `\a_core.\pos' using process `\a_core.$proof/tiny_miter.sv:55$proc$49'.
+  created $dff cell `$procdff$337' with positive edge clock.
+Creating register for signal `\a_core.\data' using process `\a_core.$proof/tiny_miter.sv:55$proc$49'.
+  created $dff cell `$procdff$338' with positive edge clock.
+Creating register for signal `\a_core.\pending' using process `\a_core.$proof/tiny_miter.sv:55$proc$49'.
+  created $dff cell `$procdff$339' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `miter.$proof/tiny_miter.sv:188$proc$268'.
+Removing empty process `miter.$proof/tiny_miter.sv:188$proc$267'.
+Removing empty process `miter.$proof/tiny_miter.sv:179$proc$266'.
+Removing empty process `miter.$proof/tiny_miter.sv:178$proc$265'.
+Found and cleaned up 3 empty switches in `\miter.$proof/tiny_miter.sv:189$proc$191'.
+Removing empty process `miter.$proof/tiny_miter.sv:189$proc$191'.
+Found and cleaned up 1 empty switch in `\b_core.$proof/tiny_miter.sv:169$proc$175'.
+Removing empty process `b_core.$proof/tiny_miter.sv:169$proc$175'.
+Found and cleaned up 3 empty switches in `\b_core.$proof/tiny_miter.sv:155$proc$169'.
+Removing empty process `b_core.$proof/tiny_miter.sv:155$proc$169'.
+Found and cleaned up 1 empty switch in `\a_core.$proof/tiny_miter.sv:69$proc$55'.
+Removing empty process `a_core.$proof/tiny_miter.sv:69$proc$55'.
+Found and cleaned up 3 empty switches in `\a_core.$proof/tiny_miter.sv:55$proc$49'.
+Removing empty process `a_core.$proof/tiny_miter.sv:55$proc$49'.
+Cleaned up 11 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~5 debug messages>
+Optimizing module b_core.
+<suppressed ~1 debug messages>
+Optimizing module b_df_resolve.
+<suppressed ~1 debug messages>
+Optimizing module b_df_update.
+<suppressed ~4 debug messages>
+Optimizing module b_df_digit.
+<suppressed ~4 debug messages>
+Optimizing module a_core.
+<suppressed ~3 debug messages>
+Optimizing module a_df_full.
+<suppressed ~4 debug messages>
+Optimizing module a_df_digit.
+<suppressed ~4 debug messages>
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Checking module b_core...
+Checking module b_df_resolve...
+Checking module b_df_update...
+Checking module b_df_digit...
+Checking module a_core...
+Checking module a_df_full...
+Checking module a_df_digit...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module b_core.
+Deleting now unused module b_df_resolve.
+Deleting now unused module b_df_update.
+Deleting now unused module b_df_digit.
+Deleting now unused module a_core.
+Deleting now unused module a_df_full.
+Deleting now unused module a_df_digit.
+<suppressed ~7 debug messages>
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~2 debug messages>
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 9 unused cells and 152 unused wires.
+<suppressed ~13 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 281 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 269 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 268 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 267 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 266 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~93 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 266 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~93 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 266 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell miter.$proof/tiny_miter.sv:184$ge$180 ($ge).
+Removed top 30 bits (of 32) from port B of cell miter.$proof/tiny_miter.sv:184$le$181 ($le).
+Removed top 2 bits (of 3) from port B of cell miter.$proof/tiny_miter.sv:185$eq$183 ($eq).
+Removed top 1 bits (of 3) from port B of cell miter.$proof/tiny_miter.sv:185$eq$184 ($eq).
+Removed top 31 bits (of 32) from port B of cell miter.$proof/tiny_miter.sv:190$add$192 ($add).
+Removed top 29 bits (of 32) from port Y of cell miter.$proof/tiny_miter.sv:190$add$192 ($add).
+Removed top 31 bits (of 32) from port B of cell miter.$proof/tiny_miter.sv:195$sub$205 ($sub).
+Removed top 28 bits (of 32) from port Y of cell miter.$proof/tiny_miter.sv:195$sub$205 ($sub).
+Removed top 30 bits (of 32) from port B of cell miter.$proof/tiny_miter.sv:197$lt$211 ($lt).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:206$add$217 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:206$sub$218 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:206$sub$219 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:206$add$220 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:206$sub$221 ($sub).
+Converting cell miter.$proof/tiny_miter.sv:207$add$222 ($add) from unsigned to signed.
+Removed top 6 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:207$add$222 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:207$add$222 ($add).
+Removed top 3 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:207$add$222 ($add).
+Converting cell miter.$proof/tiny_miter.sv:207$sub$223 ($sub) from unsigned to signed.
+Removed top 3 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:207$sub$223 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:207$sub$223 ($sub).
+Removed top 2 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:207$sub$223 ($sub).
+Converting cell miter.$proof/tiny_miter.sv:207$add$224 ($add) from unsigned to signed.
+Removed top 2 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:207$add$224 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:207$add$224 ($add).
+Removed top 1 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:207$add$224 ($add).
+Converting cell miter.$proof/tiny_miter.sv:207$sub$225 ($sub) from unsigned to signed.
+Removed top 1 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:207$sub$225 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:207$sub$225 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:207$add$226 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:207$sub$227 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:208$sub$229 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:208$sub$230 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:208$add$231 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:208$add$232 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:208$add$233 ($add).
+Converting cell miter.$proof/tiny_miter.sv:209$sub$234 ($sub) from unsigned to signed.
+Removed top 6 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:209$sub$234 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:209$sub$234 ($sub).
+Removed top 3 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:209$sub$234 ($sub).
+Converting cell miter.$proof/tiny_miter.sv:209$add$235 ($add) from unsigned to signed.
+Removed top 3 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:209$add$235 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:209$add$235 ($add).
+Removed top 2 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:209$add$235 ($add).
+Converting cell miter.$proof/tiny_miter.sv:209$add$236 ($add) from unsigned to signed.
+Removed top 2 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:209$add$236 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:209$add$236 ($add).
+Removed top 1 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:209$add$236 ($add).
+Converting cell miter.$proof/tiny_miter.sv:209$add$237 ($add) from unsigned to signed.
+Removed top 1 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:209$add$237 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:209$add$237 ($add).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:209$sub$238 ($sub).
+Removed top 4 bits (of 7) from port B of cell miter.$proof/tiny_miter.sv:209$sub$239 ($sub).
+Removed top 31 bits (of 32) from mux cell miter.$proof/tiny_miter.sv:212$ternary$249 ($mux).
+Removed top 30 bits (of 32) from mux cell miter.$proof/tiny_miter.sv:212$ternary$250 ($mux).
+Removed top 30 bits (of 32) from mux cell miter.$proof/tiny_miter.sv:211$ternary$251 ($mux).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:5$add$3 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:5$add$3 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:5$add$4 ($add).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:7$add$7 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:7$add$7 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:7$add$8 ($add).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:9$add$11 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:9$add$11 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:9$add$12 ($add).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:11$add$15 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:11$add$15 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.\counts.$proof/tiny_miter.sv:11$add$16 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\refbank.$proof/tiny_miter.sv:54$add$46 ($add).
+Removed top 1 bits (of 2) from mux cell miter.$flatten\refbank.\step.$proof/tiny_miter.sv:27$ternary$32 ($mux).
+Removed top 1 bits (of 2) from mux cell miter.$flatten\refbank.\step.$proof/tiny_miter.sv:24$ternary$29 ($mux).
+Removed top 3 bits (of 4) from port B of cell miter.$flatten\candidate.\resolve.$proof/tiny_miter.sv:125$sub$132 ($sub).
+Removed top 27 bits (of 32) from port Y of cell miter.$flatten\candidate.\resolve.$proof/tiny_miter.sv:125$sub$132 ($sub).
+Removed top 1 bits (of 5) from port A of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:94$add$77 ($add).
+Removed top 1 bits (of 5) from port A of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:96$add$79 ($add).
+Removed top 1 bits (of 5) from port A of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:98$add$81 ($add).
+Removed top 1 bits (of 5) from port A of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:100$add$83 ($add).
+Removed top 2 bits (of 3) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:102$eq$95 ($eq).
+Removed top 2 bits (of 3) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:102$eq$97 ($eq).
+Removed top 2 bits (of 3) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:102$eq$100 ($eq).
+Removed top 2 bits (of 3) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:102$eq$102 ($eq).
+Removed top 2 bits (of 5) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:105$lt$109 ($lt).
+Removed top 2 bits (of 5) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:107$lt$113 ($lt).
+Removed top 2 bits (of 5) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:109$lt$117 ($lt).
+Removed top 2 bits (of 5) from port B of cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:111$lt$121 ($lt).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:79$add$60 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:79$add$60 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:79$add$61 ($add).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:81$add$64 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:81$add$64 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:81$add$65 ($add).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:83$add$68 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:83$add$68 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:83$add$69 ($add).
+Removed top 3 bits (of 6) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:84$eq$71 ($eq).
+Removed top 1 bits (of 2) from port A of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:85$add$72 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:85$add$72 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.\counts.$proof/tiny_miter.sv:85$add$73 ($add).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\candidate.$proof/tiny_miter.sv:154$add$166 ($add).
+Removed top 1 bits (of 4) from mux cell miter.$flatten\candidate.\resolve.$proof/tiny_miter.sv:129$ternary$148 ($mux).
+Removed top 1 bits (of 2) from mux cell miter.$flatten\candidate.\resolve.$proof/tiny_miter.sv:130$ternary$149 ($mux).
+Removed top 1 bits (of 5) from mux cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:103$ternary$106 ($mux).
+Removed top 1 bits (of 5) from mux cell miter.$flatten\candidate.\step.$proof/tiny_miter.sv:103$ternary$107 ($mux).
+Removed top 1 bits (of 2) from mux cell miter.$flatten\candidate.$proof/tiny_miter.sv:152$ternary$159 ($mux).
+Removed top 3 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:206$add$217 ($add).
+Removed top 2 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:206$add$217 ($add).
+Removed top 2 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:206$sub$218 ($sub).
+Removed top 1 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:206$sub$218 ($sub).
+Removed top 1 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:206$sub$219 ($sub).
+Removed top 3 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:208$sub$229 ($sub).
+Removed top 2 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:208$sub$229 ($sub).
+Removed top 2 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:208$sub$230 ($sub).
+Removed top 1 bits (of 7) from port Y of cell miter.$proof/tiny_miter.sv:208$sub$230 ($sub).
+Removed top 1 bits (of 7) from port A of cell miter.$proof/tiny_miter.sv:208$add$231 ($add).
+Removed top 1 bits (of 5) from wire miter.$flatten\candidate.\step.$proof/tiny_miter.sv:103$ternary$106_Y.
+Removed top 1 bits (of 2) from wire miter.$flatten\candidate.$proof/tiny_miter.sv:152$ternary$159_Y.
+Removed top 30 bits (of 32) from wire miter.$proof/tiny_miter.sv:212$ternary$250_Y.
+Removed top 31 bits (of 32) from wire miter.$proof/tiny_miter.sv:212$ternary$249_Y.
+Removed top 1 bits (of 2) from wire miter.$flatten\candidate.\resolve.$proof/tiny_miter.sv:130$ternary$149_Y.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 266 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      281 wires
+     1097 wire bits
+      121 public wires
+      515 public wire bits
+        2 ports
+        2 port bits
+      266 cells
+       38   $add
+       11   $and
+        1   $anyconst
+       17   $dff
+       16   $eq
+        7   $ge
+        4   $le
+       27   $logic_and
+       14   $logic_not
+        8   $logic_or
+        9   $lt
+       59   $mux
+       11   $ne
+       10   $not
+        6   $or
+        3   $reduce_or
+        7   $scopeinfo
+       17   $sub
+        1   $xor
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+3. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~1 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 266 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~93 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 266 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$327 ($dff) from module miter (D = $proof/tiny_miter.sv:192$logic_not$194_Y, Q = \owed).
+Adding EN signal on $procdff$326 ($dff) from module miter (D = 1'1, Q = \error).
+Adding EN signal on $procdff$325 ($dff) from module miter (D = \candidate.winner, Q = \saved).
+Adding EN signal on $procdff$324 ($dff) from module miter (D = 1'1, Q = \seen).
+Adding SRST signal on $flatten\refbank.$procdff$339 ($dff) from module miter (D = $flatten\refbank.$procmux$309_CMP, Q = \refbank.pending, rval = 1'0).
+Adding EN signal on $flatten\refbank.$procdff$338 ($dff) from module miter (D = \candidate.word, Q = \refbank.data).
+Adding SRST signal on $flatten\refbank.$procdff$337 ($dff) from module miter (D = $flatten\refbank.$procmux$313_Y, Q = \refbank.pos, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$374 ($sdff) from module miter (D = $flatten\refbank.$proof/tiny_miter.sv:64$ternary$53_Y, Q = \refbank.pos).
+Adding SRST signal on $flatten\refbank.$procdff$336 ($dff) from module miter (D = $flatten\refbank.$procmux$318_Y, Q = \refbank.prior, rval = 20'00000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$376 ($sdff) from module miter (D = $flatten\refbank.$proof/tiny_miter.sv:65$ternary$54_Y, Q = \refbank.prior).
+Adding EN signal on $flatten\refbank.$procdff$334 ($dff) from module miter (D = \refbank.best, Q = \refbank.winner).
+Adding SRST signal on $flatten\candidate.$procdff$333 ($dff) from module miter (D = $flatten\candidate.$procmux$289_CMP, Q = \candidate.pending, rval = 1'0).
+Adding EN signal on $flatten\candidate.$procdff$332 ($dff) from module miter (D = \candidate.word, Q = \candidate.data).
+Adding SRST signal on $flatten\candidate.$procdff$331 ($dff) from module miter (D = $flatten\candidate.$procmux$293_Y, Q = \candidate.pos, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$385 ($sdff) from module miter (D = $flatten\candidate.$proof/tiny_miter.sv:164$ternary$173_Y, Q = \candidate.pos).
+Adding SRST signal on $flatten\candidate.$procdff$330 ($dff) from module miter (D = $flatten\candidate.$procmux$298_Y, Q = \candidate.prior, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$387 ($sdff) from module miter (D = $flatten\candidate.$proof/tiny_miter.sv:165$ternary$174_Y, Q = \candidate.prior).
+Adding EN signal on $flatten\candidate.$procdff$328 ($dff) from module miter (D = \candidate.decision, Q = \candidate.winner).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 23 unused cells and 24 unused wires.
+<suppressed ~25 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 252 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 248 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 247 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 247 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 247 cells to SAT database.
+Import set-constraint from init attribute: \error = 1'0
+Import set-constraint from init attribute: \owed = 1'0
+Import set-constraint from init attribute: \seen = 1'0
+Import set-constraint from init attribute: \t = 3'000
+Final init constraint equation: { \t \seen \owed \error } = 6'000000
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 247 cells to SAT database.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 247 cells to SAT database.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 247 cells to SAT database.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 247 cells to SAT database.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 247 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+Import show expression: { \x \t \truth \a_done \b_done \a_w \b_w }
+
+Solving problem with 31448 variables and 87179 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 4815c2a35b, time: 1668.98s, user: 73.10s, system: 2.30s, MEM: 48.39 MB peak
+Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)
+Time spent: 99% 1x sat (75 sec), 0% 8x opt_clean (0 sec), ...

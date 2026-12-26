@@ -1,0 +1,11 @@
+{
+  "answers": "4a96d92eabeb45937a76c40b0a0dae16d116654c66d5cdd1b3499afd2a81a40f",
+  "model": "7ad132685c7055fa57f624a8c727eb4b8ec04ce58364bcb679d0aef62723e34b",
+  "net": "b476f343315a60c790438d8039f6fd69ab1da3278dd4ba8c9770d958bbfd7de8",
+  "seconds": 40.585,
+  "status": "PASS",
+  "stim": "e75026e3e93e67b276a818119f87ef5c3eb472cc9906263287eaeaaa6cee3195",
+  "tb": "655459bf19902675cc6acbfab9a3bbd08adb328d81145c2344d3ad6cda13b7ea",
+  "test": "d127e66300fbe252cf8e25d9225692ddb7c89720904fe95168e541abe0b3d913",
+  "transitions": 3712
+}

@@ -1,0 +1,15 @@
+{
+  "command": "read_verilog -formal -sv proof/tiny_miter.sv; prep -top miter -flatten; memory_map; opt; check -assert; sat -seq 6 -prove-skip 5 -prove ok 1 -verify -show x,t,truth,a_done,b_done,a_w,b_w",
+  "inputs": 262144,
+  "miter_sha256": "f3ec4f122b4b53a01e67d1cb05f5e911886017c25d5f7eff202790ab7cecf1a1",
+  "proof_lines": [
+    "Solving problem with 31448 variables and 87179 clauses..",
+    "SAT proof finished - no model found: SUCCESS!"
+  ],
+  "seconds": 1669.109,
+  "sources": {
+    "rtl/tiny_fixed.v": "343bdfcbb33a987d6bd4e93ac2128382fe5bf4eaf5baf91467f03ca3635ce731",
+    "rtl/tiny_fold.v": "3871c202a02ba7009e65a11adb008d82fd6cb7f226be9b824734816a6ef51733"
+  },
+  "status": "UNSAT"
+}

@@ -1,0 +1,36 @@
+{
+  "command": "nextpnr-ice40 --hx8k --package ct256 --freq 40 --timing-allow-fail --seed 2 --json work/chips/gap/net.json --report work/chips/gap/route2.json",
+  "lc": 2718,
+  "mhz": 18.242847442626953,
+  "net": "043aeb0e2a2549253e378c54f5815ce76e62e25fbb085c9d2e6e3dd9fa090791",
+  "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-179-g2747fb63)",
+  "seconds": 328.667,
+  "seed": 2,
+  "sha256": "b292124cf33375d9bad140f6ec9acfece659e660c3e82dd6784ee3ba99955e5b",
+  "utilization": {
+    "ICESTORM_LC": {
+      "available": 7680,
+      "used": 2718
+    },
+    "ICESTORM_PLL": {
+      "available": 2,
+      "used": 0
+    },
+    "ICESTORM_RAM": {
+      "available": 32,
+      "used": 0
+    },
+    "SB_GB": {
+      "available": 8,
+      "used": 3
+    },
+    "SB_IO": {
+      "available": 206,
+      "used": 45
+    },
+    "SB_WARMBOOT": {
+      "available": 1,
+      "used": 0
+    }
+  }
+}

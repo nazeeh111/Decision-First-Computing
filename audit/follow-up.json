@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-26",
+  "scope": "Focused follow-up after the deeper conventional pipeline. Each group is a batch of queries. URLs include partially accessible and irrelevant leads.",
+  "groups": [
+    {
+      "group": "cslow",
+      "qs": [
+        "FPGA C slow retiming throughput round robin registers interleaving independent streams Weaver Patel Wawrzynek retiming pipelined feedback",
+        "C-slow retiming bit serial adaptive early termination data dependent pipeline signal processing concurrent contexts FPGA",
+        "interleaved early stop progressive pruning variable depth bit serial hardware scoring engine candidate activation thresholds multithreading exact FPGA scoring"
+      ],
+      "links": [
+        "https://www.ece.iastate.edu/~zambreno/classes/cpre583/2006/documents/WeaMar03A.pdf#page=1",
+        "https://skerry-tech.com/papers/nweaver_thesis.pdf#page=107",
+        "https://scispace.com/pdf/design-and-development-mips-processor-based-on-a-high-3pisdgo9gp.pdf#page=6",
+        "https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B978012370522850025X",
+        "https://people.ece.uw.edu/hauck/publications/RapidArchExploreJ.pdf#page=3",
+        "https://www.scs.stanford.edu/~deian/pubs/stefan%3A2009%3Ahardware.pdf#page=10",
+        "https://www.researchgate.net/publication/221224665_Post-placement_C-slow_retiming_for_the_xilinx_virtex_FPGA",
+        "https://skerry-tech.com/papers/nweaver_thesis.pdf#page=115",
+        "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-com.2018.0085"
+      ]
+    },
+    {
+      "group": "schedules",
+      "qs": [
+        "early termination precision bit serial DNN pipelined accelerator early termination interleave lanes queue dynamic allocations load imbalance early stopping scheduling precisions",
+        "hardware FPGA multi-thread architecture early stopping classifier tree pipeline disambiguation interleaving FPGA variable depth nearest neighbor search early termination",
+        "bit-serial early termination pipeline stop out of order buffer multi-stream scheduled activation accelerators input stationary comparator MSB"
+      ],
+      "links": [
+        "https://xplorestaging.ieee.org/document/9937946",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0167926025001725",
+        "https://www.mdpi.com/2079-9292/10/3/314",
+        "https://patents.google.com/patent/GB2624514A/en",
+        "https://www.researchgate.net/publication/383058291_Optimized_k-Nearest_Neighbors_Search_Implementation_on_Resource-Constrained_FPGA_Platforms",
+        "https://onlinelibrary.wiley.com/doi/10.1155/2015/673596",
+        "https://steliosven10.github.io/papers/%5B2023%5D_iccad_fluid_batching.pdf#page=4",
+        "https://www.researchgate.net/publication/378009235_Inference_serving_with_end-to-end_latency_SLOs_over_dynamic_edge_networks",
+        "https://scholar.nycu.edu.tw/en/publications/neural-network-acceleration-using-digit-plane-computation-with-ea/",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0140366420318818",
+        "https://www.mdpi.com/2079-9292/10/3/314/pdf?version=1611912554#page=9",
+        "https://era.ed.ac.uk/server/api/core/bitstreams/07d97200-4d5d-4b49-9319-505539dbeaf0/content#page=80"
+      ]
+    },
+    {
+      "group": "viterbi",
+      "qs": [
+        "\"normalization\" Viterbi \"partial\" branch metric subtract minimum radix-4 overflow modulo renormalization VLSI pipelined state metrics quantization sign compare",
+        "\"state metric\" Viterbi \"MSBs\" approximate renormalization saturated metric truncation trellis metric minimum rounded normalization hardware FPGA",
+        "\"decision\" bounded recoverable gaps \"normalization\" digital hardware exact fixed point min-plus clip coarse normalization WTA Viterbi subthreshold detector"
+      ],
+      "links": [
+        "https://cmrr-star.ucsd.edu/static/pubs/tcpr_chip.pdf#page=4",
+        "https://patents.justia.com/patent/6189126",
+        "https://www.freepatentsonline.com/6189126.html",
+        "https://www-labsticc.univ-ubs.fr/~boutillon/articles/these/These_D_Gnaedig.pdf#page=98",
+        "https://www.csl.cornell.edu/~studer/papers/12TCASI-bcjr.pdf#page=4",
+        "https://patents.justia.com/patent/20030053568",
+        "https://patentimages.storage.googleapis.com/89/0d/ab/c87ca0e400482b/WO2003023949A1.pdf#page=4",
+        "https://www.academia.edu/121066532/The_Art_of_Error_Correcting_Coding",
+        "https://www.researchgate.net/publication/2976215_A_30-MHz_trellis_codec_chip_for_partial-response_channels",
+        "https://patents.justia.com/patent/5916315"
+      ]
+    },
+    {
+      "group": "trellis",
+      "qs": [
+        "\"approximate minimum\" \"state metrics\" \"saturation\" Viterbi bit exact lossless trellis normalization minimum most significant bits early termination path pruning survivor",
+        "\"Viterbi\" \"MSBs\" normalization \"pruning\" metric guaranteed discarded states common offset saturation hardware decoding prefix decoder bound trellis survivors T algorithm",
+        "\"C-slow\" \"early termination\" pipelined hardware distances inner product early stops resource sharing FPGA nearest neighbor"
+      ],
+      "links": [
+        "https://www.freepatentsonline.com/6189126.html",
+        "https://patents.google.com/patent/EP1127411A1/en",
+        "https://patents.google.com/patent/US6189126",
+        "https://patents.google.com/patent/WO2000027034A1/en",
+        "https://patents.google.com/patent/HK1054632B/en",
+        "https://patents.google.com/patent/US6189126B1/en",
+        "https://patents.google.com/patent/WO2000027034A9/en",
+        "https://patents.google.com/patent/WO2000027034A1/de",
+        "https://patents.google.com/patent/EP1127411B1/ko",
+        "https://patents.google.com/patent/JP2002529951A/en",
+        "https://device.report/m/429dfc77806010548c7d2666144f69007e58877df34c98da27857e468d255d4a"
+      ]
+    }
+  ]
+}

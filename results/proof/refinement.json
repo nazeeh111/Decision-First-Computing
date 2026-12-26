@@ -1,0 +1,23 @@
+{
+  "checker": "56b629fc3bb78315d639575ae9af6b53f64b16e560dfdb78ff21cc6adc5d3517",
+  "finite_lane_checks": 260658,
+  "nested": "UNSAT",
+  "non_nested": {
+    "direct": [
+      1,
+      null
+    ],
+    "staged": [
+      0,
+      10
+    ],
+    "z": [
+      3,
+      13
+    ]
+  },
+  "premature_cut": "SAT",
+  "query": "fff076a2eb23f5b05fd01d05835eddbcdd32228a7b787a5bf4e57edc875a8f98",
+  "seconds": 0.258,
+  "status": "PASS"
+}

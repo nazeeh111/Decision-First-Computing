@@ -1,0 +1,71 @@
+{
+  "artifact": "6806f5b2ea6f4701c90091db46dea2637168b5c625ffce272295012ecb5eddcb",
+  "checker": "4218df5dec09ed9dadc7465d070d009e1fd323078a19edf49c0774d65341d23f",
+  "command": "cec -T 1800 -C 1000000 work/cec/fast/rtl.blif work/cec/fast/device.blif",
+  "form": "universal transition",
+  "frontend": "read_verilog rtl/fast.v; hierarchy -top core; proc; flatten; opt_clean; check -assert; write_json work/cec/fast/gold.json",
+  "inputs": 156,
+  "model": "7ad132685c7055fa57f624a8c727eb4b8ec04ce58364bcb679d0aef62723e34b",
+  "outputs": 131,
+  "proof": "69a44e3064f99775ab78112cc90b49c67cc426f1cfa924528986710d748748d2",
+  "result": "======== ABC command line \"cec -T 1800 -C 1000000 work/cec/fast/rtl.blif work/cec/fast/device.blif\"\nWarning: Constant-0 drivers added to 2 non-driven nets in network \"transition\":\n$techmap$flatten\\n.\\resolve.$rtl/fast.v:75$sub$307.$auto$alumacc.cc:578:replace_alu$4226.Y[16], $techmap$flatten\\n.\\resolve.$rtl/fast.v:75$sub$307.$auto$alumacc.cc:578:replace_alu$4226.CO[15]\nNetworks are equivalent.  Time =     9.58 sec\n",
+  "seconds": 492.358,
+  "source": "19d4e0726ef67c2884160cb3809d163f8cd0457d5af8956c184c12631929f9d2",
+  "stages": {
+    "device": {
+      "blif": "cfd10467de37223c48f0b26e246eb7da19b7c4acade76b2e6763280be3527aaf",
+      "cells": {
+        "$scopeinfo": 4,
+        "SB_CARRY": 255,
+        "SB_DFF": 1,
+        "SB_DFFE": 4,
+        "SB_DFFESR": 116,
+        "SB_LUT4": 1136
+      },
+      "command": "read_verilog -defer -DNO_ICE40_DEFAULT_ASSIGNMENTS +/ice40/cells_sim.v; read_json work/cec/fast/device.json; read_verilog work/cec/fast/device.v; hierarchy -check -top transition; proc; flatten; opt; techmap; opt -full; aigmap; clean; check -assert; write_blif work/cec/fast/device.blif",
+      "json": "445c97d88ad90bd3351a39c5c154bbc17c4e2a2e1a791682b7d13941cb9ec13e",
+      "layout": {
+        "count": 4,
+        "done": 1,
+        "match": 16,
+        "raw": 96,
+        "winner": 4
+      },
+      "seconds": 80.419,
+      "wrapper": "73a9aeb037dda84d7c6576b79e3128e213ba66c0091b1c1e9b29dd06f8da423e"
+    },
+    "rtl": {
+      "blif": "e54252a9929a8c831add1f0995a90237b4364eb3db51f3dd04593784ad907767",
+      "cells": {
+        "$add": 257,
+        "$and": 3,
+        "$dff": 5,
+        "$eq": 98,
+        "$logic_and": 3,
+        "$logic_not": 22,
+        "$logic_or": 3,
+        "$lt": 32,
+        "$mux": 80,
+        "$ne": 16,
+        "$not": 33,
+        "$or": 75,
+        "$reduce_or": 4,
+        "$scopeinfo": 4,
+        "$sub": 17
+      },
+      "command": "read_json work/cec/fast/rtl.json; read_verilog work/cec/fast/rtl.v; hierarchy -check -top transition; proc; flatten; opt; techmap; opt -full; aigmap; clean; check -assert; write_blif work/cec/fast/rtl.blif",
+      "json": "d46f6902f46f98197bc3bcc9d4139f819acde83df3190be983c96f62c2ded48f",
+      "layout": {
+        "count": 4,
+        "done": 1,
+        "match": 16,
+        "raw": 96,
+        "winner": 4
+      },
+      "seconds": 77.146,
+      "wrapper": "73a9aeb037dda84d7c6576b79e3128e213ba66c0091b1c1e9b29dd06f8da423e"
+    }
+  },
+  "status": "PASS",
+  "width": 121
+}

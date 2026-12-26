@@ -1,0 +1,30 @@
+{
+  "answers": 897,
+  "cases": "b257867f63c8571df83d025436a0655fded3df0d35ffbbe9b539f5249098c681",
+  "code": "e072f713bd8a86f430e4aaae78d54e6267d2d8cf3768b4731a5135afbaee902d",
+  "edges": 4488,
+  "flops": 132,
+  "groups": {
+    "digits": {
+      "clock_ff_transitions": 1124427.13812,
+      "clock_pin_edges": 1184040,
+      "clock_pj": 680.2784185626001,
+      "n": 897,
+      "net_toggles": 3291646,
+      "reads": 4485,
+      "signal_ff_transitions": 12286250.192552,
+      "signal_pj": 7433.181366493962,
+      "sink_toggles": 7084030,
+      "slots": 4485
+    }
+  },
+  "limit": 0,
+  "logic": 1806,
+  "model": "6596c38ee44e5366f2f7efdc8060575efbe1037e798c66cc592d276ad6459c7d",
+  "net": "65208735bfa5706e5348be87b825064d958832e4b036f14ab023e6f3cb8bc295",
+  "network_sha256": "73d11f22f38cf01e30c90ec6265d251ec39bd982cf0e6cfaeb6d5a140521fd63",
+  "seconds": 1.139,
+  "status": "PASS",
+  "trace_code": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2",
+  "trace_sha256": "58c6330a931016b666465aa83ad3b5235273ba887eaf4953577f075550eb25a2"
+}

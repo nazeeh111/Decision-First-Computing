@@ -1,0 +1,200 @@
+{
+  "data": {
+    "digits": {
+      "cases": "b257867f63c8571df83d025436a0655fded3df0d35ffbbe9b539f5249098c681",
+      "groups": {
+        "digits": {
+          "active_if_only_possible": 27.600891861761426,
+          "bucket_broadcast": 44.64882943143812,
+          "bucket_live": 36.82608695652174,
+          "dense_terms": 50,
+          "mean_bucket": 4.464882943143813,
+          "mean_exact_min": 4.333333333333333,
+          "mean_first": 3.516164994425864,
+          "n": 897,
+          "same": 0.19620958751393533,
+          "worst_extra": 2,
+          "worst_extra_min": 2
+        }
+      },
+      "source": "58cfbb8043b06d2d2c8b23c3658526e7c19df079913b487db5eb7dc70f631646"
+    },
+    "radio": {
+      "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+      "groups": {
+        "biased": {
+          "active_if_only_possible": 58.97265625,
+          "bucket_broadcast": 122.375,
+          "bucket_live": 66.203125,
+          "dense_terms": 192,
+          "mean_bucket": 7.6484375,
+          "mean_exact_min": 7.61328125,
+          "mean_first": 7.400390625,
+          "n": 512,
+          "same": 0.755859375,
+          "worst_extra": 2,
+          "worst_extra_min": 1
+        },
+        "clean": {
+          "active_if_only_possible": 16.0,
+          "bucket_broadcast": 16.0,
+          "bucket_live": 16.0,
+          "dense_terms": 192,
+          "mean_bucket": 1.0,
+          "mean_exact_min": 1.0,
+          "mean_first": 1.0,
+          "n": 128,
+          "same": 1.0,
+          "worst_extra": 0,
+          "worst_extra_min": 0
+        },
+        "collision": {
+          "active_if_only_possible": 46.8583984375,
+          "bucket_broadcast": 173.078125,
+          "bucket_live": 49.8369140625,
+          "dense_terms": 192,
+          "mean_bucket": 10.8173828125,
+          "mean_exact_min": 10.66796875,
+          "mean_first": 9.8388671875,
+          "n": 1024,
+          "same": 0.142578125,
+          "worst_extra": 3,
+          "worst_extra_min": 2
+        },
+        "directed": {
+          "active_if_only_possible": 81.86612576064908,
+          "bucket_broadcast": 192.0,
+          "bucket_live": 85.72413793103448,
+          "dense_terms": 192,
+          "mean_bucket": 12.0,
+          "mean_exact_min": 12.0,
+          "mean_first": 12.0,
+          "n": 493,
+          "same": 1.0,
+          "worst_extra": 0,
+          "worst_extra_min": 0
+        },
+        "faded": {
+          "active_if_only_possible": 37.828,
+          "bucket_broadcast": 58.4,
+          "bucket_live": 52.871428571428574,
+          "dense_terms": 192,
+          "mean_bucket": 3.65,
+          "mean_exact_min": 3.5877142857142856,
+          "mean_first": 3.1717142857142857,
+          "n": 3500,
+          "same": 0.5265714285714286,
+          "worst_extra": 2,
+          "worst_extra_min": 1
+        },
+        "lsb": {
+          "active_if_only_possible": 192.0,
+          "bucket_broadcast": 192.0,
+          "bucket_live": 192.0,
+          "dense_terms": 192,
+          "mean_bucket": 12.0,
+          "mean_exact_min": 12.0,
+          "mean_first": 12.0,
+          "n": 512,
+          "same": 1.0,
+          "worst_extra": 0,
+          "worst_extra_min": 0
+        },
+        "noise100": {
+          "active_if_only_possible": 32.06028571428571,
+          "bucket_broadcast": 48.34742857142857,
+          "bucket_live": 36.88028571428571,
+          "dense_terms": 192,
+          "mean_bucket": 3.021714285714286,
+          "mean_exact_min": 2.823714285714286,
+          "mean_first": 2.2928571428571427,
+          "n": 3500,
+          "same": 0.2817142857142857,
+          "worst_extra": 2,
+          "worst_extra_min": 2
+        },
+        "noise200": {
+          "active_if_only_possible": 40.858,
+          "bucket_broadcast": 72.41142857142857,
+          "bucket_live": 47.518857142857144,
+          "dense_terms": 192,
+          "mean_bucket": 4.525714285714286,
+          "mean_exact_min": 4.344285714285714,
+          "mean_first": 3.9245714285714284,
+          "n": 3500,
+          "same": 0.41485714285714287,
+          "worst_extra": 2,
+          "worst_extra_min": 2
+        },
+        "noise25": {
+          "active_if_only_possible": 16.007714285714286,
+          "bucket_broadcast": 16.027428571428572,
+          "bucket_live": 16.015714285714285,
+          "dense_terms": 192,
+          "mean_bucket": 1.0017142857142858,
+          "mean_exact_min": 1.0011428571428571,
+          "mean_first": 1.000857142857143,
+          "n": 3500,
+          "same": 0.9991428571428571,
+          "worst_extra": 1,
+          "worst_extra_min": 1
+        },
+        "noise400": {
+          "active_if_only_possible": 45.508,
+          "bucket_broadcast": 85.216,
+          "bucket_live": 52.72228571428571,
+          "dense_terms": 192,
+          "mean_bucket": 5.326,
+          "mean_exact_min": 5.134285714285714,
+          "mean_first": 4.769714285714286,
+          "n": 3500,
+          "same": 0.45685714285714285,
+          "worst_extra": 2,
+          "worst_extra_min": 2
+        },
+        "noise50": {
+          "active_if_only_possible": 21.440571428571428,
+          "bucket_broadcast": 30.01142857142857,
+          "bucket_live": 25.562857142857144,
+          "dense_terms": 192,
+          "mean_bucket": 1.8757142857142857,
+          "mean_exact_min": 1.6988571428571428,
+          "mean_first": 1.5325714285714285,
+          "n": 3500,
+          "same": 0.6577142857142857,
+          "worst_extra": 2,
+          "worst_extra_min": 1
+        },
+        "tie": {
+          "active_if_only_possible": 192.0,
+          "bucket_broadcast": 192.0,
+          "bucket_live": 192.0,
+          "dense_terms": 192,
+          "mean_bucket": 12.0,
+          "mean_exact_min": 12.0,
+          "mean_first": 12.0,
+          "n": 256,
+          "same": 1.0,
+          "worst_extra": 0,
+          "worst_extra_min": 0
+        },
+        "uniform": {
+          "active_if_only_possible": 52.158203125,
+          "bucket_broadcast": 97.3046875,
+          "bucket_live": 60.69287109375,
+          "dense_terms": 192,
+          "mean_bucket": 6.08154296875,
+          "mean_exact_min": 5.87939453125,
+          "mean_first": 5.49072265625,
+          "n": 2048,
+          "same": 0.42919921875,
+          "worst_extra": 2,
+          "worst_extra_min": 2
+        }
+      },
+      "source": "3b6dd067fc10640e0cd88498292e1fcd1461677e35d6b5f7d6062af37c4e63bd"
+    }
+  },
+  "model": "54e3c61fbf051fe62a231fd90edcc87761deae6e9800221471df25a58ab2f701",
+  "status": "PASS"
+}

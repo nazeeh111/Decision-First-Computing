@@ -1,0 +1,56 @@
+{
+  "artifact": "0fdbab05f627d4fc77f4d6692301a26acf957a711c7604a38964eeec6d337f57",
+  "checks": [
+    {
+      "checked": 104,
+      "cycles": 1251,
+      "group_cycles": {
+        "0": 96,
+        "1": 96,
+        "2": 96,
+        "3": 96,
+        "4": 96,
+        "5": 96,
+        "6": 96,
+        "7": 96,
+        "8": 96,
+        "9": 96,
+        "10": 96,
+        "11": 96,
+        "12": 96
+      },
+      "pattern": "work/sim/gate_fixed/pattern0.mem",
+      "reads": 1248,
+      "sha256": "4e554c30ffb304be95f154e36a9ce8f5eb4a2123bf57e5ced533894c8f9c7b07",
+      "stalls": false
+    },
+    {
+      "checked": 589,
+      "cycles": 9308,
+      "group_cycles": {
+        "0": 120,
+        "1": 124,
+        "2": 131,
+        "3": 119,
+        "4": 126,
+        "5": 112,
+        "6": 124,
+        "7": 122,
+        "8": 126,
+        "9": 129,
+        "10": 133,
+        "11": 131,
+        "12": 7795
+      },
+      "pattern": "work/sim/gate_fixed/pattern1.mem",
+      "reads": 7068,
+      "sha256": "57dc8383699905e9b0971fd217c3ccf7c481de897124496bae283a1c2c7431da",
+      "stalls": true
+    }
+  ],
+  "expected": "VERIFIED 693 10559",
+  "limit": 8,
+  "seconds": 9043.939,
+  "status": "PASS",
+  "tb": "b3c551ee781a8d3016f4cebdc2596d29bd1533a69186bbee497465b7631dd6fa"
+}

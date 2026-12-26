@@ -1,0 +1,26 @@
+{
+  "answers": 897,
+  "cases": "b257867f63c8571df83d025436a0655fded3df0d35ffbbe9b539f5249098c681",
+  "code": "e072f713bd8a86f430e4aaae78d54e6267d2d8cf3768b4731a5135afbaee902d",
+  "edges": 4904,
+  "flops": 82,
+  "groups": {
+    "digits": {
+      "clock_pin_edges": 803928,
+      "n": 897,
+      "net_toggles": 1709672,
+      "reads": 4005,
+      "sink_toggles": 5479765,
+      "slots": 4902
+    }
+  },
+  "limit": 0,
+  "logic": 931,
+  "model": "6596c38ee44e5366f2f7efdc8060575efbe1037e798c66cc592d276ad6459c7d",
+  "net": "048d84ab3fce50274b067d526df22ae92f6e4d0d87f75924b26d7b7bad0cc8cd",
+  "network_sha256": "7d16ccdec2791269de05fe89526d07d17bb28fdd4178922286d884498274ed45",
+  "seconds": 0.595,
+  "status": "PASS",
+  "trace_code": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2",
+  "trace_sha256": "6a74f62a563e89adfb15d58c34a4532ba66dcb87a6bee5276ae113119ac239ef"
+}

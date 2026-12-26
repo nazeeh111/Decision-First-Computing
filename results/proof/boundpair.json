@@ -1,0 +1,51 @@
+{
+  "bits": 12,
+  "bucket": 1,
+  "checker_sha256": "6ee678236e1b14876bc5f3352281266e9c440dae845ee2fb820194a38e0804d1",
+  "checks": {
+    "control": {
+      "command": "read_verilog -formal -sv work/proof/boundpair/control.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "015eaf45c6cdc11cd94941df50cb51de67b7b17134463c0bebf0660ef3067fc2",
+      "proof_lines": [
+        "Solving problem with 4106 variables and 10236 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 2.124,
+      "status": "UNSAT"
+    },
+    "cut": {
+      "command": "read_verilog rtl/boundpair.v; hierarchy -check -top core; proc; check -assert; write_json work/proof/boundpair/net.json",
+      "shared": [
+        "df_digit",
+        "df_advance",
+        "df_trim",
+        "df_resolve"
+      ],
+      "source": "514506a6db121963b3b02e942ab09d2daa47a699e9aba112f3127db4fac735cd",
+      "status": "checked"
+    },
+    "exact_stop": {
+      "command": "read_verilog -formal -sv work/proof/boundpair/exact_stop.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "26242a47b972cb9935187a00a75e8dd908bc8a69134167768da5e5473bf32073",
+      "proof_lines": [
+        "Solving problem with 39002 variables and 113016 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 103.493,
+      "status": "UNSAT"
+    }
+  },
+  "inputs_exponent": 384,
+  "mode": "boundpair",
+  "prerequisite_checker": "ff0939784499f1f2ae82cc9c3b7a005d4aae14da6936fc320693c776a3272ca2",
+  "prerequisite_rtl": "514506a6db121963b3b02e942ab09d2daa47a699e9aba112f3127db4fac735cd",
+  "radius": 10,
+  "rtl": "rtl/boundpair.v",
+  "rtl_sha256": "9ce04a2db590c1a3c65872e6c34eb42c9a0a0dc9754c8486d9dd9f2ffb9d01b1",
+  "spec": "specs/radio.json",
+  "spec_sha256": "3b6dd067fc10640e0cd88498292e1fcd1461677e35d6b5f7d6062af37c4e63bd",
+  "status": "PASS",
+  "weight": 16
+}

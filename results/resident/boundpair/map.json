@@ -1,0 +1,14 @@
+{
+  "cells": {
+    "SB_CARRY": 321,
+    "SB_DFF": 2,
+    "SB_DFFESR": 112,
+    "SB_LUT4": 1282,
+    "SB_RAM40_4K": 2
+  },
+  "command": "read_verilog rtl/boundpair.v rtl/resident.v; chparam -set FIXED 0 resident; synth_ice40 -top resident -json work/source/boundpair/net.json; check -assert; stat",
+  "core": "9ce04a2db590c1a3c65872e6c34eb42c9a0a0dc9754c8486d9dd9f2ffb9d01b1",
+  "net": "36c5de8774ff121961679b2f5fd5483a38de8cbfce1746d59c651c693ae7cca5",
+  "seconds": 715.951,
+  "source": "29bed16ab745c36876d4ef5bb5adb9a0a95cb5b580bfd73763c82355cb24987e"
+}

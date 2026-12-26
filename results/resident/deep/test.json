@@ -1,0 +1,95 @@
+{
+  "bus_checked": true,
+  "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+  "core": "931d9bc07e5d7043e71b1e92de57f14cdc5cb03e4d6393106a6e0daacf6a5e96",
+  "cycles": 5109,
+  "groups": {
+    "biased": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "clean": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "collision": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "directed": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "faded": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "lsb": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "noise100": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "noise200": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "noise25": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "noise400": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "noise50": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "tie": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    },
+    "uniform": {
+      "n": 16,
+      "reads": 192,
+      "slots": 192,
+      "useful": 192
+    }
+  },
+  "model": "b88a49d86c6146078139c73c986b4a7a89f9c9424e271555d9ac9317e07c6256",
+  "queries": 208,
+  "schedule": "5be8b51a1b3178bd65cd34e6c6e46d9647a2b13f4790b4638b3a99e1f6dcbc1e",
+  "seconds": 8.547,
+  "source": "29bed16ab745c36876d4ef5bb5adb9a0a95cb5b580bfd73763c82355cb24987e",
+  "status": "PASS",
+  "stim": "b718850b770c673becdb52b6114f50e5d729e1090de90129a6bdb76a7ca6a45e",
+  "stimulus": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2",
+  "tb": "a3d9aee98ad32ea50b516a0a0508c53d122c9ae4f231e1aeb53676f5b89295b2"
+}

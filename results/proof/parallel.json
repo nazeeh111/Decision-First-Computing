@@ -1,0 +1,52 @@
+{
+  "base": "55b20c8522233006f1f9f598cfbd2024a8b89d6fa654d2ae7740fac0b6932595",
+  "bits": 12,
+  "bucket": 4,
+  "checker_sha256": "a60a83a965bdfc345dd94f57787690fbf127783bff30dbc6c5c7df71f5894517",
+  "checks": {
+    "clock": {
+      "command": "read_verilog -formal -sv work/proof/parallel/clock.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "5cd31898e49f5a065541c74ba8b3b1051ae295188d2ef62f450fcf5dd912e5dd",
+      "proof_lines": [
+        "Solving problem with 4236 variables and 10566 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 0.662,
+      "status": "UNSAT"
+    },
+    "counts": {
+      "command": "read_verilog -formal -sv work/proof/parallel/counts.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "2035ffd512a724fcff0d72dafd8f33c6ea61843f8c3631b39cdb112fed0098e9",
+      "proof_lines": [
+        "Solving problem with 8634 variables and 23994 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 5.976,
+      "status": "UNSAT"
+    },
+    "step": {
+      "command": "read_verilog -formal -sv work/proof/parallel/step.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "bb730943ecf7458856acad00d1d5fe244e0213b6f21acffdf907765fa60c18c1",
+      "proof_lines": [
+        "Solving problem with 13225 variables and 36426 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 23.076,
+      "status": "UNSAT"
+    }
+  },
+  "inputs_exponent": 384,
+  "layout": "d0dfa6b126681239984dd870ee1312c3509c6551e118a1bc295899fb0190791a",
+  "mode": "parallel",
+  "prior": "69a44e3064f99775ab78112cc90b49c67cc426f1cfa924528986710d748748d2",
+  "radius": 10,
+  "rtl": "rtl/parallel.v",
+  "rtl_sha256": "e9604b2ae8532bd6580edd4082041307694cbac8ed313ea4a285d5ee1dc32e36",
+  "spec": "specs/radio.json",
+  "spec_sha256": "3b6dd067fc10640e0cd88498292e1fcd1461677e35d6b5f7d6062af37c4e63bd",
+  "status": "PASS",
+  "weight": 16
+}

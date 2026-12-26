@@ -1,0 +1,36 @@
+{
+  "command": "nextpnr-ice40 --hx8k --package ct256 --freq 40 --timing-allow-fail --seed 3 --json work/chips/fold/net.json --report work/chips/fold/route3.json",
+  "lc": 1378,
+  "mhz": 26.3963680267334,
+  "net": "280dc54e77b636fa9060fa23a64853db804aecbbe87389db6a23e2aaa0bce14c",
+  "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-179-g2747fb63)",
+  "seconds": 145.279,
+  "seed": 3,
+  "sha256": "c1edbcfa25480a7b6307b5fd28affc486924799183e8ead9db4a90b8c796ea46",
+  "utilization": {
+    "ICESTORM_LC": {
+      "available": 7680,
+      "used": 1378
+    },
+    "ICESTORM_PLL": {
+      "available": 2,
+      "used": 0
+    },
+    "ICESTORM_RAM": {
+      "available": 32,
+      "used": 0
+    },
+    "SB_GB": {
+      "available": 8,
+      "used": 3
+    },
+    "SB_IO": {
+      "available": 206,
+      "used": 45
+    },
+    "SB_WARMBOOT": {
+      "available": 1,
+      "used": 0
+    }
+  }
+}

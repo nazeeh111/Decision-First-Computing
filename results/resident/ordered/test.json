@@ -1,0 +1,22 @@
+{
+  "answers": 1737,
+  "cap": null,
+  "frequency": null,
+  "load": 192,
+  "pattern": "5ff62fd0f2cffe3139e100324d70050725612a0278372bdd5c8d577b1fe09423",
+  "reads": 9853,
+  "seconds": 21.092,
+  "slots": 14946,
+  "sources": {
+    "cases.txt": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+    "contexts.sv": "6569953c5c3738ba95a16b445db750d1c5b9d43a6b16b384b25b3ea54d2cb121",
+    "ordered.v": "9c5818ad8f7964c8a9bb8253ce42039b648eedcfbaa2f69c08027bc55747bdd0",
+    "radio.json": "3b6dd067fc10640e0cd88498292e1fcd1461677e35d6b5f7d6062af37c4e63bd",
+    "sim.py": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2",
+    "supplier.py": "b31162d53672c29d3c3cd94cc055b62e9fbeb550e7674c731321ade08e953f12",
+    "visits.py": "182c33c51af1a685511406a2428144833a5e81842390d1ebda973c1f37c6b9c8"
+  },
+  "stalls": 2230,
+  "status": "PASS",
+  "wraps": 16
+}

@@ -1,0 +1,56 @@
+{
+  "artifact": "bde52bf529849f170d75fc66896f122acf3663bffd25f51a094d2f9100f7d509",
+  "checks": [
+    {
+      "checked": 312,
+      "cycles": 2240,
+      "group_cycles": {
+        "0": 48,
+        "1": 72,
+        "2": 95,
+        "3": 134,
+        "4": 141,
+        "5": 121,
+        "6": 166,
+        "7": 312,
+        "8": 312,
+        "9": 273,
+        "10": 204,
+        "11": 48,
+        "12": 312
+      },
+      "pattern": "work/sim/rtl_gap/pattern0.mem",
+      "reads": 1926,
+      "sha256": "02584c1b1c92c97bf5176ff9b3746cca68a9c02a546fc211efd7224980dbcb44",
+      "stalls": false
+    },
+    {
+      "checked": 781,
+      "cycles": 10719,
+      "group_cycles": {
+        "0": 53,
+        "1": 84,
+        "2": 111,
+        "3": 181,
+        "4": 166,
+        "5": 154,
+        "6": 197,
+        "7": 391,
+        "8": 418,
+        "9": 359,
+        "10": 256,
+        "11": 58,
+        "12": 8276
+      },
+      "pattern": "work/sim/rtl_gap/pattern1.mem",
+      "reads": 7554,
+      "sha256": "2b0a6b5e7c8936a941ae00bdf50fd55712b99747784e1397eefb7ae8064b91a0",
+      "stalls": true
+    }
+  ],
+  "expected": "VERIFIED 1093 12959",
+  "limit": 24,
+  "seconds": 34.247,
+  "status": "PASS",
+  "tb": "b2f73878b7867514fb79dfcd9d7302db52294baccb12253c39f039e5756dab6f"
+}

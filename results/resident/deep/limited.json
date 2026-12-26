@@ -1,0 +1,16 @@
+{
+  "batches": 13,
+  "cap": 30,
+  "core": "931d9bc07e5d7043e71b1e92de57f14cdc5cb03e4d6393106a6e0daacf6a5e96",
+  "cycles": 14339,
+  "frequency": 140.88475036621094,
+  "harness": "76a1bb02d1031d5b28fd0dae78e1fd6ac8c5da7ab3016de52d8207f8928f862b",
+  "model": "b31162d53672c29d3c3cd94cc055b62e9fbeb550e7674c731321ade08e953f12",
+  "original": "b718850b770c673becdb52b6114f50e5d729e1090de90129a6bdb76a7ca6a45e",
+  "pattern": "12ad9c4db2196537b799109e49fa3ea2babdb8d12e77a7fa2c32c7bff5235c55",
+  "queries": 208,
+  "seconds": 12.985,
+  "source": "29bed16ab745c36876d4ef5bb5adb9a0a95cb5b580bfd73763c82355cb24987e",
+  "status": "PASS",
+  "write_slots": 902
+}

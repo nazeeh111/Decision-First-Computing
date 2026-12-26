@@ -1,0 +1,75 @@
+{
+  "bits": 5,
+  "bucket": 4,
+  "checker_sha256": "55b20c8522233006f1f9f598cfbd2024a8b89d6fa654d2ae7740fac0b6932595",
+  "checks": {
+    "controller": {
+      "command": "read_verilog -formal -sv work/proof/digits_fold/controller.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "a7ec3c8b8fd028e021ff422c24b8c8d65b2938d68fd89aadf5cb0ea1ce28e8c3",
+      "proof_lines": [
+        "Solving problem with 5337 variables and 13539 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 1.349,
+      "status": "UNSAT"
+    },
+    "cut": {
+      "command": "read_verilog rtl/digits_fold.v; hierarchy -check -top core; proc; check -assert; write_json work/proof/digits_fold/net.json",
+      "engine": "Yosys JSON + coefficients",
+      "lanes": 10,
+      "seconds": 0.702,
+      "status": "checked",
+      "verified_adders": 170
+    },
+    "encode": {
+      "command": "read_verilog -formal -sv work/proof/digits_fold/encode.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "ed9cb36054340351800b578c4c493aadbb7a0498c14e728c5b7ae5f80bcb2aa4",
+      "proof_lines": [
+        "Solving problem with 3270 variables and 8914 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 2.303,
+      "status": "UNSAT"
+    },
+    "integer": {
+      "engine": "z3 QF_LIA",
+      "goals": 24,
+      "seconds": 0.146,
+      "smt_sha256": "5c13a5963d18dff3592fa161ae5aed50c8a5e0178b0a32329b3499238d16fa1d",
+      "status": "UNSAT"
+    },
+    "resolve": {
+      "command": "read_verilog -formal -sv work/proof/digits_fold/resolve.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "490aecf575ad7923c22ddeada4f54ebb4a288a8f1abfbef830fe1e6fbba71d0b",
+      "proof_lines": [
+        "Solving problem with 2647 variables and 7337 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 1.663,
+      "status": "UNSAT"
+    },
+    "translation": {
+      "command": "read_verilog -formal -sv work/proof/digits_fold/translation.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "902cfa95efaca56126058465a495edff37627305241bab29664e030b2ab8e411",
+      "proof_lines": [
+        "Solving problem with 6293 variables and 17466 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 4.053,
+      "status": "UNSAT"
+    }
+  },
+  "inputs_exponent": 320,
+  "mode": "fold",
+  "radius": 11,
+  "rtl": "rtl/digits_fold.v",
+  "rtl_sha256": "5718262b7592970c5d1d01ecd76fc07494ecd6be0e0c0aa5ff3091cd7aca7d46",
+  "spec": "specs/digits.json",
+  "spec_sha256": "58cfbb8043b06d2d2c8b23c3658526e7c19df079913b487db5eb7dc70f631646",
+  "status": "PASS",
+  "weight": 18
+}

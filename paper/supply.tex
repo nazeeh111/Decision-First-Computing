@@ -1,0 +1,15 @@
+\chapterline{Who supplies the input words?}
+For these six systems we compare one write per local clock with a common supplier limit. These are distinct assumptions. The pipeline's higher clock helps twice in the first case. It loads the input faster and then computes faster. If an upstream producer limits the writes, that first advantage can disappear.
+
+\sub{A test at a common write rate}
+Let $f$ be the system clock in MHz and $R$ the maximum write rate in millions of words per second during loading. The batch uses 192 writes. Let $c$ be the measured first-lap slots per decision through the last response, including startup and drain but excluding loading. With no overlap the mean time per query in microseconds is
+\[
+ \tau(R)=\frac{\lceil192 f/\min(R,f)\rceil}{16f}+\frac{c}{f}.
+\]
+Dropping the ceiling gives a continuous estimate within $1/(16f)$ microseconds. Here $c=4.0842$ for the bucket and $12.25$ for the pipeline. At their separate median clocks the continuous model crosses at 44.73 million words per second.
+
+\pic{supplier}{Lines use the continuous model. Points use integer schedules checked in RTL with 30 million words/s available during loading. These are projections from cycles and timing estimates.}
+
+At that cap, the bucket needs 235 local ticks per load, including 43 idle ticks. The pipeline needs 461, including 269 idle ticks. The resulting rates are 1.954 and 1.752 million decisions per second. All six systems passed the revised 208-query RTL traces with this producer. The model holds reset during loading, permits gaps between writes and assumes the output sink is always available. It does not charge an asynchronous crossing or a competing bus master.
+
+\paneltext{\lead{Integration decision.} The crossing applies to this pair only. Section 25 repeats the experiment with the deeper conventional and interleaved designs.}

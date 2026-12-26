@@ -1,0 +1,13 @@
+{
+  "checker_sha256": "fddd85e8137cc9fb09d2e003f80081c44a335224cb9944c9d9930ba337364eed",
+  "command": "read_verilog -formal -sv work/proof/memory/demand.sv; chparam -set FIXED 0 resident; prep -top resident -flatten; chformal -lower; memory_map; opt; check -assert; sat -seq 2 -prove-skip 1 -prove-asserts -verify -show-inputs -show-outputs",
+  "harness_sha256": "0395138e8d4704b9d8fcb3cf18f9dbc3a7c385959b502b161508173fff3b48d9",
+  "proof_lines": [
+    "Solving problem with 303017 variables and 799275 clauses..",
+    "SAT proof finished - no model found: SUCCESS!"
+  ],
+  "seconds": 313.186,
+  "source": "rtl/demand.v",
+  "source_sha256": "fbf569c6855d36cad5266cf9edeffda352b7ff79d24e53b0dab5a314552cc5b2",
+  "status": "UNSAT"
+}

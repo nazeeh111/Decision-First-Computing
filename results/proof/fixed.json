@@ -1,0 +1,69 @@
+{
+  "bits": 12,
+  "bucket": null,
+  "checker_sha256": "55b20c8522233006f1f9f598cfbd2024a8b89d6fa654d2ae7740fac0b6932595",
+  "checks": {
+    "accumulator": {
+      "command": "read_verilog -formal -sv work/proof/fixed/accumulator.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "54a873db17b3fb0597a63dc56de1c062d1b0d98734c97cc351c30623fc651d32",
+      "proof_lines": [
+        "Solving problem with 342 variables and 4 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 1.376,
+      "status": "UNSAT"
+    },
+    "controller": {
+      "command": "read_verilog -formal -sv work/proof/fixed/controller.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "9a7504e4507163fe2f348bf5f2f3d66a1ec0a2e9ffb04eb7033cb98d9b295fce",
+      "proof_lines": [
+        "Solving problem with 13631 variables and 35160 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 5.639,
+      "status": "UNSAT"
+    },
+    "cut": {
+      "command": "read_verilog rtl/fixed.v; hierarchy -check -top core; proc; check -assert; write_json work/proof/fixed/net.json",
+      "engine": "Yosys JSON + coefficients",
+      "lanes": 16,
+      "seconds": 0.893,
+      "status": "checked",
+      "verified_adders": 240
+    },
+    "encode": {
+      "command": "read_verilog -formal -sv work/proof/fixed/encode.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "10b4487fdc0d4faf77eab8ed671741acc4352a570dfb5bf1e4343438c6386618",
+      "proof_lines": [
+        "Solving problem with 3525 variables and 9731 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 2.224,
+      "status": "UNSAT"
+    },
+    "integer": {
+      "engine": "z3 QF_LIA",
+      "goals": 35,
+      "seconds": 0.136,
+      "smt_sha256": "49e4d80966c4e0d7c33cf377145d8fb9b738e4e31849ab2a8b5b4ed25cb579bd",
+      "status": "UNSAT"
+    },
+    "tournament": {
+      "engine": "ordered Yosys mux and unsigned comparison proof",
+      "leaves": 16,
+      "status": "checked"
+    }
+  },
+  "inputs_exponent": 384,
+  "mode": "fixed",
+  "radius": 10,
+  "rtl": "rtl/fixed.v",
+  "rtl_sha256": "2d07858ce890f0e892ece0703490d8e247ef31c4025c4b512a89bd42ff8fb787",
+  "spec": "specs/radio.json",
+  "spec_sha256": "3b6dd067fc10640e0cd88498292e1fcd1461677e35d6b5f7d6062af37c4e63bd",
+  "status": "PASS",
+  "weight": 16
+}

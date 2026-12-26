@@ -1,0 +1,22 @@
+{
+  "checker": "253a1f9f2bf0174fe5316b7d7f508c89d934b41c65aff53f6de3fb000446492f",
+  "records": {
+    "device": {
+      "all_undriven_aliases": 0,
+      "blif": "27df07a1a1b7569abc08e7bc3d922ef6873159855d4f283e2c3b40b34f92a61c",
+      "inputs": 140,
+      "outputs": 115,
+      "reachable": 23839,
+      "reachable_undriven": 0
+    },
+    "rtl": {
+      "all_undriven_aliases": 15,
+      "blif": "c2ab5cc68d1af1817521b336c916f763325eccc63e18085189b95b0b3e0d8084",
+      "inputs": 140,
+      "outputs": 115,
+      "reachable": 17386,
+      "reachable_undriven": 0
+    }
+  },
+  "status": "PASS"
+}

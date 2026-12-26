@@ -1,0 +1,27 @@
+{
+  "independent_reexecution": {
+    "fixed": {
+      "matched": [
+        "accumulator",
+        "controller",
+        "cut",
+        "encode",
+        "integer",
+        "tournament"
+      ],
+      "sha256": "2088178bb03c246a630a547c4fa163e7502256f6cb36937334144af4932b2ebd"
+    },
+    "fold": {
+      "matched": [
+        "controller",
+        "cut",
+        "encode",
+        "integer",
+        "resolve",
+        "translation"
+      ],
+      "sha256": "d8f7c912826425a0376f1cf927b1cbcc6be35c53c3ddb1eba26062882bca0c37"
+    }
+  },
+  "status": "PASS"
+}

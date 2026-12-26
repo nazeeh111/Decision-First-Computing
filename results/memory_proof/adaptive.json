@@ -1,0 +1,13 @@
+{
+  "checker_sha256": "fddd85e8137cc9fb09d2e003f80081c44a335224cb9944c9d9930ba337364eed",
+  "command": "read_verilog -formal -sv work/proof/memory/adaptive.sv; chparam -set FIXED 0 resident; prep -top resident -flatten; chformal -lower; memory_map; opt; check -assert; sat -seq 2 -prove-skip 1 -prove-asserts -verify -show-inputs -show-outputs",
+  "harness_sha256": "0df817bcba484b73c249fd678dea4436795baecd4554da715e7f72e3ae0dd28a",
+  "proof_lines": [
+    "Solving problem with 303134 variables and 799611 clauses..",
+    "SAT proof finished - no model found: SUCCESS!"
+  ],
+  "seconds": 321.4,
+  "source": "rtl/resident.v",
+  "source_sha256": "29bed16ab745c36876d4ef5bb5adb9a0a95cb5b580bfd73763c82355cb24987e",
+  "status": "UNSAT"
+}

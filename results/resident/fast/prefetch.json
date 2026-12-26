@@ -1,0 +1,29 @@
+{
+  "activity": "6596c38ee44e5366f2f7efdc8060575efbe1037e798c66cc592d276ad6459c7d",
+  "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+  "chips": {
+    "core_pj": null,
+    "cycles": 14076.0,
+    "edges": 3406392.0,
+    "net": "6806f5b2ea6f4701c90091db46dea2637168b5c625ffce272295012ecb5eddcb",
+    "sinks": 25551608.0,
+    "toggles": 8000506.0,
+    "useful": 10576.0
+  },
+  "code": "e072f713bd8a86f430e4aaae78d54e6267d2d8cf3768b4731a5135afbaee902d",
+  "libmap": {
+    "core_pj": 11.139665292508388,
+    "cycles": 14076.0,
+    "edges": 3406392.0,
+    "net": "4ba5d1731eb9143ebc3e44eb56549d10a010f13ea7af438691c1e4de16b27727",
+    "sinks": 35212894.0,
+    "toggles": 14449970.0,
+    "useful": 10576.0
+  },
+  "model": "b88a49d86c6146078139c73c986b4a7a89f9c9424e271555d9ac9317e07c6256",
+  "n": 3500,
+  "stimulus": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2",
+  "trace": "5c94c642914d54529c256a7750bb33f6e89b5a49b896f71f5f0e69ca0ffdb9be",
+  "warmup": 1,
+  "words": 14076
+}

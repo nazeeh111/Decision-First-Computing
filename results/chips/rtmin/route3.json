@@ -1,0 +1,36 @@
+{
+  "command": "nextpnr-ice40 --hx8k --package ct256 --freq 40 --timing-allow-fail --seed 3 --json work/chips/rtmin/net.json --report work/chips/rtmin/route3.json",
+  "lc": 1280,
+  "mhz": 31.8380069732666,
+  "net": "31d747034604fcb727452399c2544192809ce686030ff19be7e295cae602a782",
+  "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-179-g2747fb63)",
+  "seconds": 49.275,
+  "seed": 3,
+  "sha256": "38a5b5e6379730fe70138e7771bd2ab58e9f3febf62d390387403829ffc0c071",
+  "utilization": {
+    "ICESTORM_LC": {
+      "available": 7680,
+      "used": 1280
+    },
+    "ICESTORM_PLL": {
+      "available": 2,
+      "used": 0
+    },
+    "ICESTORM_RAM": {
+      "available": 32,
+      "used": 0
+    },
+    "SB_GB": {
+      "available": 8,
+      "used": 3
+    },
+    "SB_IO": {
+      "available": 206,
+      "used": 45
+    },
+    "SB_WARMBOOT": {
+      "available": 1,
+      "used": 0
+    }
+  }
+}

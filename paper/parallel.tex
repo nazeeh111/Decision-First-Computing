@@ -1,0 +1,129 @@
+\chapterline{A stronger full-score pipeline}
+
+The result in Section 13 is sensitive to where the conventional designer puts the registers. We therefore added a second implementation round. The new control computes every full cost, takes advantage of the spreading code, and allows each level of its winner tree to occupy a separate stage. This is the main fixed-work comparator for the remaining experiments.
+
+\sub{A decomposition shared by both sides}
+
+Each 16-position positive set has eight even and eight odd positions. Split each of these groups into quartets. The paired masks $i,i+8$ share the entire even group. Adjacent rotations share at least four even positions. Splitting the odd group against its half-turn produces further reuse. Across all 16 masks this gives just 28 distinct quartet counts, 24 eight-input counts and 16 final counts. The network has $28(3)+24+16=124$ additions before mapping, down from 240. Each count still has exactly the required 16 distinct leaves. We use the same decomposition on every new interleaved circuit.
+
+In the deep pipeline a registered operand feeds three count stages. Separate prefix accumulators retain all 16 unsigned 16-bit totals. Four registered comparison stages use strict improvement on the right, preserving priority on the left. The first answer takes 20 clocks from the first accepted word, then one arrives every 12 clocks. Overlap is safe even when the first plane of a fresh input overwrites the previous accumulator. The first comparison stage samples the preceding value on that edge.
+
+\sub{The ranking reverses}
+
+Without the store, the deep design uses 1,422 LUTs, 819 flip-flops, 658 carries and 1,610 packed cells. The three achieved frequencies are 129.63, 139.65 and 144.01 MHz. This gives 11.64 M/s at the median, ahead of the 9.75 M/s bucket. The bucket still occupies 21.2\% fewer cells. A fourth placement required 120 MHz and passed at 128.47 MHz, with 123.31 MHz from IceTime.
+
+We also changed the single-query bucket to evaluate discard witnesses concurrently with the shared counts, move the offset past the addition and balance final selection. The result reached 43.57 MHz at the median, or 10.83 M/s, but consumed 1,718 packed cells. This experiment made a better schedule more attractive than a larger single-step test.
+
+\paneltext{\lead{Checks.} A separate validator checks the count decomposition, then 121 assertions over the deep RTL, including the shift, storage, result order and reset. A second proof checks the parallel bucket. Eight drain positions were deliberately reset. All 1,093 deep RTL responses and 25,973 decisions in each mapped technology agreed.}
+
+\chapterline{Refinement without losing a survivor}
+
+\sub{Theorem 5. Nested translations compose}
+For a positive integer $Q$, let $T_Q$ subtract the lower edge $F$ of the least occupied bucket from all live values, and delete translated lanes at least $H+Q-1$. An absent value stays absent. If $q$ divides $Q$, then
+\[
+       T_q(T_Q(z))=T_q(z).
+\]
+The equality includes the exact value of each surviving gap and the fate of every discarded lane. Both sides must start from a nonempty live set.
+
+\textit{Proof.} $F$ is a multiple of $q$. In coordinates relative to $F$ the minimum lies in a finer interval $[s,s+q-1]$ with $0\le s$ and $s+q\le Q$. The minimum survives both translations. Write $x=z_i-F$ for any live row. Direct fine translation preserves the row precisely when $x<s+H+q-1$. But $s+H+q-1\le H+Q-1$. Hence every fine survivor is still present after the coarse deletion. Its second translation leaves exactly $x-s$. Both computations exclude all other rows. \hfill\rule{.8ex}{.8ex}
+
+This identity extends to a chain of nested intervals. The row eligibility decisions made at intermediate cuts need no correction buffer. A conventional comparison with the minimum of all raw scores can be broken into a sequence of cheap tests, and no eliminated score has to return.
+
+\sub{A concrete instance and its failure boundary}
+
+Use $H=10$, $Q=4$ and $q=1$. First choose a bucket and discard at 13. The least remaining translated value is now in $\{0,1,2,3\}$. The next stage tests only the occupation of 0, 1 and 2, defaulting to 3. It subtracts this value and discards at 10. The dead marker 15 stays dead even after subtracting 3. This recovers the same exact gaps as finding the minimum in a single long step. Shared rival tests give the earliest possible decision for the fixed read order.
+
+Reducing the first cutoff by one can lose a fine survivor. If the translated minimum is 3 and another entry is 12, its exact gap is 9. Non-nested buckets can also disagree. With $z=(3,13)$ and $Q=3,q=2$, staged translation gives $(0,10)$, direct translation gives $(1,\bot)$. These examples concern exact state equality. A different state could still compute the right label.
+
+\paneltext{\lead{Independent checks.} Z3 refutes the per-lane failure for arbitrary nested integer intervals. A finite check covers 260,658 lane evaluations. A Yosys miter compares the actual two-stage RTL against direct normalization on every six-bit tuple with a lane at most 16.}
+
+\chapterline{Interleave independent decisions}
+
+In the single-query circuit, each test lies on the path to the next read. We can put registers on this path if other requests use the otherwise empty cycles. This is the established idea of \href{https://skerry-tech.com/papers/nweaver_thesis.pdf\#page=116}{C-slow retiming}. Work on \href{https://www.sciencedirect.com/science/article/abs/pii/S0167926025001725}{pipelined distance pruning} also motivates testing a direct full-width early exit.
+
+\pic{contexts}{The first fifteen enabled cycles of the refined bank on the main radio workload. Letters identify requests in admission order. One read port serves all five independent contexts.}
+
+Each context is visited once every $D$ enabled edges, where $D$ is four or five. A visit issues a memory request and passes its page, bit position, state and sequence number down the register path. The last stage either returns a decision or sends the updated state back. A free context takes the next job. No speculative suffix is read. An unfilled context idles while a finite batch drains.
+
+\sub{What can change order?}
+A job needing $P$ planes completes in $DP$ enabled edges including admission. Later jobs can finish first. The tagged interface allows the consumer to scatter by sequence number. For a sequential consumer we added a 64-entry response array, per-entry validity and a head pointer to the refined bank.
+
+If $a_j$ is the admission edge and $r_j$ the completion edge for job $j$, the ordered delivery edge is $o_j=\max(r_j+2,o_{j-1}+1)$. The two edges insert and then retrieve a response. Since $r_j\le a_j+59$ and $a_j\ge a_{j-1}+1$, induction gives $o_j\le a_j+61$. Six-bit IDs cannot alias a waiting response. The proof checks arbitrary entry updates, read and write bindings and the pending valid bit on a pause. Reset cancels outstanding work.
+
+\chapterline{Throughput with memory attached}
+
+Each row includes two synchronous memory blocks, one read port, all registers and control. The tagged variants also return a six-bit ID. The last row adds ordering to refinement. The table uses the same HX8K-CT256 flow, seeds 1--3 and 40 MHz request. The columns at right report internal timing estimates in MHz.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Architecture & LUT & FF & Carry & LC & Min & Median & Max\\
+\midrule
+\rawinput tables/parallel_hw.tex
+\bottomrule
+\end{tabular*}
+\tabend
+
+\pic{throughput}{Capacity with replenished contexts at $\sigma=1$. The two implementations of direct and staged minimum computation use the same tight rule.}
+
+\lead{What the controls isolate.} Full-width pair has five contexts. It keeps sixteen 16-bit totals in feedback, finds four local minima and a global minimum, then clips gaps only at the certificate input. Direct minimum has four contexts and stores short gaps using a one-stage minimum. The four-context bucket uses conservative exclusion. Refined uses five contexts and two nested translations. Full-width pair, direct minimum, refined and in-order versions require exactly the same input planes. Differences between their estimated rates therefore arise from circuit implementation.
+
+The refined design gives $2.80\times$ the deep pipeline's estimated resident rate with 1,636 versus 1,653 packed cells. Its 75.26 MHz median is lower, but 2.293 reads replace 12. At a separate 48 MHz constraint, the bucket and refined systems reached 72.39 and 78.35 MHz, with 67.82 and 73.98 MHz from IceTime. These placements include memory and omit external board timing.
+
+\chapterline{Fresh data changes the choice}
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Architecture & Reads & Slots & Resident & Finite & Local & Cap 30\\
+\midrule
+\rawinput tables/parallel_rates.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{The first two numeric columns show useful 32-bit words and mean execution slots including startup and drain. The last four are M/s. Resident assumes all contexts remain filled. Finite starts empty and ends on the last response, excluding writes. Local adds a write per local clock. Cap 30 limits those writes to 30 million words/s.}
+
+The 3,500 input vectors occur four times to form 875 complete batches of 16. In the finite run all 14,000 answers must retire. The deep source reads nine words of the following lap before reset, for 201 actual reads per batch. The refined implementation uses exactly 32,100 reads across the 875 batches, plus 6,720 unfilled issue slots. Returning values in order adds another 2,247 slots. No added slot earns a traffic saving unless the physical RAM enable also stays low.
+
+\pic{batchrates}{Predicted fresh-batch rates at the same absolute write limit. The curves neglect fractional-clock rounding. The marked schedules were tested in RTL, using the ceiling formula of Section 19. Similar lines can overlap.}
+
+The deep pipeline beats refined 5.74 to 5.09 M/s at one write per local edge. When both suppliers are capped at 30 million words/s, refined wins 2.288 to 2.044. Ignoring the ceiling yields a crossover near 112.03 million words/s. Neither calculation includes sharing a bus, packing serial chips, a clock crossing or overlapping input and execution.
+
+\chapterline{Capacity, latency and switching}
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Architecture & Mean ns & P95 ns & Bound ns & Worst M/s & Returns & M/s\\
+\midrule
+\rawinput tables/parallel_latency.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Admission to response in the finite run at $\sigma=1$, excluding stalls. Worst M/s is the saturated all-tie rate. The last columns count actual completions and their estimated rate in the second mapped window.}
+
+A permanently filled engine issues one word per tick. In the limit, bounded unfinished work gives rate $f/\mathrm{E}[P]$. We also counted returns after a warmup, over precisely 14,000 jobs' worth of reads. The refined window contained 13,905 completions, or 32.60 M/s, close to the long-run 32.82. Repeating immutable pages measures capacity. Truly repeated queries should cache their answers.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Architecture & $\mu{\rm m}^2$ & Sinks & Clocks & Pin pJ & Loaded sinks & Loaded pJ\\
+\midrule
+\rawinput tables/parallel_energy.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{The steady columns divide by the fixed read volume expressed in queries. Loaded columns count complete single-use batches with 192 writes. Sinks and clock edges include both FPGA memories' ports. The separate cell area and pin model exclude the memories.}
+
+The refined system changes 78.3\% fewer settled FPGA sink inputs per steady work volume than the deep pipeline. In a separate 1.10 V mapping the controllers and logic were driven by the exact synchronous bus trace. The direct minimum has slightly less estimated pin charging than refinement. No memory cells, glitches, routing, internal cell energy or leakage enter the pin totals. They cannot establish physical energy or a winner at the wall plug.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+$\sigma$ & Bucket reads & Tight reads & Deep & Full pair & Bucket & Refined & Ordered\\
+\midrule
+\rawinput tables/parallel_noise.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Saturated M/s by noise level. The 2,557-response queue stress test reached 62 enabled edges with 35 answers pending. Full-precision evaluation remains valuable on long ties and for hard deadlines.}

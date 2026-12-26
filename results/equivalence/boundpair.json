@@ -1,0 +1,69 @@
+{
+  "artifact": "e05f7f6611db7f6d780be623e1a99e25ed083c32c3a23e9653e5fdda0787f2bb",
+  "checker": "4218df5dec09ed9dadc7465d070d009e1fd323078a19edf49c0774d65341d23f",
+  "command": "cec -T 1800 -C 1000000 work/cec/boundpair/rtl.blif work/cec/boundpair/device.blif",
+  "form": "universal transition",
+  "frontend": "read_verilog rtl/boundpair.v; hierarchy -top core; proc; flatten; opt_clean; check -assert; write_json work/cec/boundpair/gold.json",
+  "inputs": 140,
+  "model": "7ad132685c7055fa57f624a8c727eb4b8ec04ce58364bcb679d0aef62723e34b",
+  "outputs": 115,
+  "proof": "3d5972d5cf20b7923a4e622c0d7e3b6fc3c6ef383233843a474f619e6415816d",
+  "result": "======== ABC command line \"cec -T 1800 -C 1000000 work/cec/boundpair/rtl.blif work/cec/boundpair/device.blif\"\nWarning: Constant-0 drivers added to 15 non-driven nets in network \"transition\":\n$techmap$flatten\\n.\\resolve.$rtl/boundpair.v:58$lt$290.$auto$alumacc.cc:578:replace_alu$3774.CO[2], $techmap$flatten\\n.\\resolve.$rtl/boundpair.v:68$lt$300.$auto$alumacc.cc:578:replace_alu$3774.CO[2], $techmap$flatten\\n.\\resolve.$rtl/boundpair.v:52$lt$284.$auto$alumacc.cc:578:replace_alu$3774.CO[2], $techmap$flatten\\n.\\resolve.$rtl/boundpair.v:62$lt$294.$auto$alumacc.cc:578:replace_alu$3774.CO[2] ...\nNetworks are equivalent.  Time =    10.68 sec\n",
+  "seconds": 570.452,
+  "source": "9ce04a2db590c1a3c65872e6c34eb42c9a0a0dc9754c8486d9dd9f2ffb9d01b1",
+  "stages": {
+    "device": {
+      "blif": "27df07a1a1b7569abc08e7bc3d922ef6873159855d4f283e2c3b40b34f92a61c",
+      "cells": {
+        "$scopeinfo": 5,
+        "SB_CARRY": 348,
+        "SB_DFF": 1,
+        "SB_DFFESR": 104,
+        "SB_LUT4": 1317
+      },
+      "command": "read_verilog -defer -DNO_ICE40_DEFAULT_ASSIGNMENTS +/ice40/cells_sim.v; read_json work/cec/boundpair/device.json; read_verilog work/cec/boundpair/device.v; hierarchy -check -top transition; proc; flatten; opt; techmap; opt -full; aigmap; clean; check -assert; write_blif work/cec/boundpair/device.blif",
+      "json": "023932a7107439f892b3d2c5e7cf952120e0bc82a82bf905c16ebbe7eedf5c5a",
+      "layout": {
+        "count": 4,
+        "done": 1,
+        "raw": 96,
+        "winner": 4
+      },
+      "seconds": 120.888,
+      "wrapper": "30b301f1b4dabf458549c39b93f42cb18de31d777daeffc7815176de9984159c"
+    },
+    "rtl": {
+      "blif": "c2ab5cc68d1af1817521b336c916f763325eccc63e18085189b95b0b3e0d8084",
+      "cells": {
+        "$add": 257,
+        "$and": 224,
+        "$dff": 4,
+        "$eq": 18,
+        "$ge": 634,
+        "$le": 15,
+        "$logic_and": 268,
+        "$logic_not": 5,
+        "$logic_or": 2,
+        "$lt": 31,
+        "$mux": 69,
+        "$not": 1,
+        "$or": 265,
+        "$reduce_or": 1,
+        "$scopeinfo": 5,
+        "$sub": 16
+      },
+      "command": "read_json work/cec/boundpair/rtl.json; read_verilog work/cec/boundpair/rtl.v; hierarchy -check -top transition; proc; flatten; opt; techmap; opt -full; aigmap; clean; check -assert; write_blif work/cec/boundpair/rtl.blif",
+      "json": "9466c287380b05df238f78ca99d4f2d3ebb275e188997c78108dd392e8f2dd31",
+      "layout": {
+        "count": 4,
+        "done": 1,
+        "raw": 96,
+        "winner": 4
+      },
+      "seconds": 99.484,
+      "wrapper": "30b301f1b4dabf458549c39b93f42cb18de31d777daeffc7815176de9984159c"
+    }
+  },
+  "status": "PASS",
+  "width": 105
+}

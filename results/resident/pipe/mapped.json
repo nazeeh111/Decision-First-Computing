@@ -1,0 +1,43 @@
+{
+  "batches": 875,
+  "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+  "clock_pins": 625,
+  "copies": 4,
+  "distinct": 3500,
+  "metrics": {
+    "cold": {
+      "answers": 14000,
+      "clock_pin_edges": 214375000,
+      "net_toggles": 97308164,
+      "reads": 171500,
+      "sink_toggles": 235732120,
+      "slots": 171500,
+      "writes": 0
+    },
+    "load": {
+      "answers": 0,
+      "clock_pin_edges": 210000000,
+      "net_toggles": 3373852,
+      "reads": 0,
+      "sink_toggles": 4705602,
+      "slots": 168000,
+      "writes": 168000
+    },
+    "steady": {
+      "answers": 14000,
+      "clock_pin_edges": 210000000,
+      "net_toggles": 96605012,
+      "reads": 168000,
+      "sink_toggles": 233296700,
+      "slots": 168000,
+      "writes": 0
+    }
+  },
+  "model": "d5ac28fee95ce105ac5734a676d4019b324bc0959f05b2528580ad9fa33fceef",
+  "net": "8263848baeb9306f34651a06163866c3706f0641543a7e42b8d921f9752461f7",
+  "pages": 16,
+  "schedule": "5be8b51a1b3178bd65cd34e6c6e46d9647a2b13f4790b4638b3a99e1f6dcbc1e",
+  "seconds": 157.658,
+  "status": "PASS",
+  "stimulus": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2"
+}

@@ -1,0 +1,74 @@
+{
+  "designs": {
+    "fast": {
+      "n": 1392,
+      "net": "6806f5b2ea6f4701c90091db46dea2637168b5c625ffce272295012ecb5eddcb",
+      "per_query": {
+        "aligned": 12.0,
+        "misaligned": 7.203125,
+        "unit_boundary": 12.0,
+        "unstructured": 11.83203125
+      },
+      "reads": {
+        "aligned": 4224,
+        "misaligned": 3688,
+        "unit_boundary": 192,
+        "unstructured": 6058
+      }
+    },
+    "lift": {
+      "n": 1392,
+      "net": "54ddfa12b5d69d6290e81783beb8ec6db37f34f50e439dba23d8e54658073beb",
+      "per_query": {
+        "aligned": 7.0,
+        "misaligned": 6.462890625,
+        "unit_boundary": 2.0,
+        "unstructured": 11.83203125
+      },
+      "reads": {
+        "aligned": 2464,
+        "misaligned": 3309,
+        "unit_boundary": 32,
+        "unstructured": 6058
+      }
+    },
+    "rtmin": {
+      "n": 1392,
+      "net": "31d747034604fcb727452399c2544192809ce686030ff19be7e295cae602a782",
+      "per_query": {
+        "aligned": 12.0,
+        "misaligned": 7.064453125,
+        "unit_boundary": 12.0,
+        "unstructured": 11.751953125
+      },
+      "reads": {
+        "aligned": 4224,
+        "misaligned": 3617,
+        "unit_boundary": 192,
+        "unstructured": 6017
+      }
+    },
+    "rtpair": {
+      "n": 1392,
+      "net": "c1d269769e57f23b8f758c842d794a4af4ccb8229af7f104695322d1de3ba7ba",
+      "per_query": {
+        "aligned": 7.0,
+        "misaligned": 5.884765625,
+        "unit_boundary": 2.0,
+        "unstructured": 11.310546875
+      },
+      "reads": {
+        "aligned": 2464,
+        "misaligned": 3013,
+        "unit_boundary": 32,
+        "unstructured": 5791
+      }
+    }
+  },
+  "groups": {
+    "aligned": 352,
+    "misaligned": 512,
+    "unit_boundary": 16,
+    "unstructured": 512
+  }
+}

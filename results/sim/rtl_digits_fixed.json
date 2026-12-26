@@ -1,0 +1,32 @@
+{
+  "artifact": "3fadb62d88919837a95040ec04825fc8de350c0c89e20149b376739f1d3c58ed",
+  "checks": [
+    {
+      "checked": 24,
+      "cycles": 123,
+      "group_cycles": {
+        "0": 120
+      },
+      "pattern": "work/sim/rtl_digits_fixed/pattern0.mem",
+      "reads": 120,
+      "sha256": "ea6d1a718d99c736c531d83eb5013a2cb67427fd7efbf5a5a4191cff6dcab7fe",
+      "stalls": false
+    },
+    {
+      "checked": 24,
+      "cycles": 152,
+      "group_cycles": {
+        "0": 143
+      },
+      "pattern": "work/sim/rtl_digits_fixed/pattern1.mem",
+      "reads": 120,
+      "sha256": "daf165ce3dec5fcf16ce99555bad6743310a50eeebfa753c644d11a194460c60",
+      "stalls": true
+    }
+  ],
+  "expected": "VERIFIED 48 275",
+  "limit": 24,
+  "seconds": 1.4689999999999999,
+  "status": "PASS",
+  "tb": "705e5e871d2867630757ab67511f08c81d53891760a35dbc603a4b4424eb643d"
+}

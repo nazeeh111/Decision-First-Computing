@@ -1,0 +1,5 @@
+# Decision-state review
+
+The research question is how little information suffices to return an exact stable maximizing index without keeping the numerical scores. This review covers only the one-pass state result in `proof/STATES.md`. Determine whether the signature equivalence, 44-bit count and claimed scope hold. Consider tied boundaries, the counting symmetry, missing labels, necessary versus sufficient conditions, integer prefix realization and arithmetic overflow. The hardware estimates use different encodings and are outside this question. The authority for the bank and chip ordering is the supplied specification.
+
+A justified upper bound on every depth and a realizable lower family at one depth are enough if their rounded bit widths agree. The tasks are to look for counterexamples or invalid inferences and to identify any evidence that would change your assessment. The second counter's code is supplied for scrutiny. Its execution may finish separately. Check any numerical result you independently can without treating recorded output as independent verification.

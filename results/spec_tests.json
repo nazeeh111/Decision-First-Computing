@@ -1,0 +1,9 @@
+{
+  "checked_prefixes": 4160,
+  "common_erased": 2,
+  "custom_q": 2,
+  "exhaustive_inputs": 262144,
+  "invalid": 8,
+  "random_banks": 160,
+  "status": "PASS"
+}

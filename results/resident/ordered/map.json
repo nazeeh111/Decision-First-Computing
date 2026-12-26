@@ -1,0 +1,18 @@
+{
+  "cells": {
+    "SB_CARRY": 298,
+    "SB_DFF": 2,
+    "SB_DFFE": 380,
+    "SB_DFFESR": 149,
+    "SB_DFFESS": 224,
+    "SB_DFFSR": 1,
+    "SB_LUT4": 1716,
+    "SB_RAM40_4K": 2
+  },
+  "command": "read_verilog rtl/ordered.v; synth_ice40 -top resident -json work/source/ordered/net.json; check -assert; stat",
+  "core": "9c5818ad8f7964c8a9bb8253ce42039b648eedcfbaa2f69c08027bc55747bdd0",
+  "net": "3be19a8583643af907cc3fe507763c30e359af27bfa565acfc3e452428871f37",
+  "pnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-179-g2747fb63)",
+  "seconds": 603.928,
+  "yosys": "Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+}

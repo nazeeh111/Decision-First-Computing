@@ -1,0 +1,22 @@
+\chapterline{A synchronous source}
+A standalone clock does not establish a memory round trip. Bucket seed 11 reports 28.04 ns internally, 13.55 ns from inputs to registers and 24.72 ns from registers to outputs. We added two synchronous RAM blocks to each of six systems. Each of 16 pages has twelve 32-bit planes and four spare words. Writes occur under reset. Reads follow page order.
+
+\pic{memory}{With read-ahead, canceling on the retirement edge redirects the following request. On demand, an intervening slot after each accepted word permits the decision to settle.}
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+System & LC & MHz & Reads & Slots & M/s & Reload & Sinks & Loaded\\
+\midrule
+\rawinput tables/source.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Median of three placements per system. Reads are physical 32-bit issues per query at $\sigma=1$. Slots and M/s assume resident pages. Reload includes one write per local clock and drain per batch of 16. Sinks and Loaded count non-clock input transitions in those respective modes.}
+
+\sub{The price of hiding the read delay}
+Read-ahead issues $\min(P+1,12)$ words in $P+1$ steady slots. Demand uses $P$ reads in $2P$ slots. For the bucket, \emph{core-only} pin charging is 9.73 pJ on the ideal interface, 11.14 with prefetch and 12.52 with demand stalls. Compact pair with prefetch gives 11.04 pJ. Invalid slots hold the last issued data. These numbers exclude source energy.
+
+SAT checked the address and RAM step at any legal retirement depth. We checked bus holds, wraps and 208 RTL decisions per system. The mapped simulator replayed four copies of 3,500 queries in 875 batches. The second lap measures steady service. Loaded counts cover 192 writes and the first lap through its last response, including one extra slot or four for the pipeline. Each isolated batch starts at zero. Transitions between batches, RAM internals, input preparation and board I/O are excluded.
+
+\lead{Ranking.} Bucket and compact pair have overlapping resident ranges of 8.82--9.54 and 8.59--9.11 M/s. Both exceed the pipeline. Repeated pages measure steady service. A real application should cache repeated answers.

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "cases": 25973,
+  "counts": {
+    "fast": 110611,
+    "rtmin": 107188,
+    "lift": 110611,
+    "boundpair": 98792
+  },
+  "completions": 3082,
+  "controls": 244,
+  "sha256": "d15f785312c2c4416460a15071f02890ae1f82d31315355722939b158ce58b00",
+  "method": "Node model and mock controls; no layout or browser assertion"
+}

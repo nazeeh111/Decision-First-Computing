@@ -1,0 +1,43 @@
+{
+  "bits": 12,
+  "bucket": null,
+  "checker_sha256": "977c9af325d3b15540bb59d8bbda7f71b00f254d95598562637e1bcdcb3d7a7a",
+  "checks": {
+    "cut": {
+      "command": "read_verilog rtl/pipe.v; hierarchy -check -top core; proc; check -assert; write_json work/proof/pipe/net.json",
+      "engine": "Yosys JSON + coefficients",
+      "lanes": 16,
+      "seconds": 3.198,
+      "status": "checked",
+      "verified_adders": 240
+    },
+    "pipeline_tree": {
+      "cut_count_per_leaf": 1,
+      "internal_register_bits": 80,
+      "leaves": 16,
+      "status": "checked"
+    },
+    "response": {
+      "command": "read_verilog -formal -sv work/proof/pipe/response.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "c58461cf6b81faef5b6e31437d39b61cb2a3e950c5872cfee114b10e81e131ac",
+      "proof_lines": [
+        "Solving problem with 27786 variables and 73861 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 32.211,
+      "status": "UNSAT"
+    }
+  },
+  "inputs_exponent": 384,
+  "mode": "pipe",
+  "prerequisite_checker": "55b20c8522233006f1f9f598cfbd2024a8b89d6fa654d2ae7740fac0b6932595",
+  "prerequisite_rtl": "2d07858ce890f0e892ece0703490d8e247ef31c4025c4b512a89bd42ff8fb787",
+  "radius": 10,
+  "rtl": "rtl/pipe.v",
+  "rtl_sha256": "5ef2ae1f133df0aebd772466d0dc6e9c7af2e7862b3f31fda6c4a8fb2d4ab025",
+  "spec": "specs/radio.json",
+  "spec_sha256": "3b6dd067fc10640e0cd88498292e1fcd1461677e35d6b5f7d6062af37c4e63bd",
+  "status": "PASS",
+  "weight": 16
+}

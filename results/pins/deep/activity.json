@@ -1,0 +1,50 @@
+{
+  "answers": 42000,
+  "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+  "cells": "dc93eee8bc2ad14236b5c11a36246dc5fabc75e6d9c19b7fbfd5a6c863774b27",
+  "epochs": 875,
+  "inputs": "8f14b9fb707656032a9c74f0601d3e1a6b71626f13054754863e6662e9f33317",
+  "mapping": "7fd6b5911fbc7f8a89acc3b7c43c9f0b23d6c5e9c72348671e61e254bf5a5318",
+  "periods": {
+    "cold": {
+      "answers": 14000,
+      "clock_fF": 276585486.59699917,
+      "edges": 291249000,
+      "fF": 668869715.622597,
+      "nets": 200060322,
+      "pin_pJ": 40.857171238775415,
+      "reads": 175875,
+      "sinks": 405121799,
+      "ticks": 175875
+    },
+    "load": {
+      "answers": 0,
+      "clock_fF": 264201061.8240015,
+      "edges": 278208000,
+      "fF": 10040071.984503996,
+      "nets": 2768494,
+      "pin_pJ": 11.851134711010417,
+      "reads": 0,
+      "sinks": 5962420,
+      "ticks": 168000
+    },
+    "steady": {
+      "answers": 14000,
+      "clock_fF": 264201061.8240015,
+      "edges": 278208000,
+      "fF": 656052336.175435,
+      "nets": 196483712,
+      "pin_pJ": 39.76809327068994,
+      "reads": 168000,
+      "sinks": 397525440,
+      "ticks": 168000
+    }
+  },
+  "schedule": "182c33c51af1a685511406a2428144833a5e81842390d1ebda973c1f37c6b9c8",
+  "seconds": 445.02,
+  "simulator": "e072f713bd8a86f430e4aaae78d54e6267d2d8cf3768b4731a5135afbaee902d",
+  "source": "a8cdaf30cc59cedb2e9305b5cfde3e66b9b54375d10571de7639e1866b7ac3dc",
+  "status": "PASS",
+  "ticks": 688626,
+  "volume": 14000
+}

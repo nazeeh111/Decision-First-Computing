@@ -1,0 +1,1 @@
+{"objective": "argmax_bipolar", "tie": "lowest_index", "bits": 7, "rows": ["101100", "110010", "110100"]}

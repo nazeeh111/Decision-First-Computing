@@ -1,0 +1,52 @@
+{
+  "asc": "90df040d17f5a92c9ece60e1ac1c5ed3121a4bd053975bb8b1c2e65a1e7e2612",
+  "check": [
+    "icetime",
+    "-d",
+    "hx8k",
+    "-i",
+    "-m",
+    "-t",
+    "-r",
+    "work/clock/interleaved.rpt",
+    "work/clock/interleaved.asc"
+  ],
+  "command": [
+    "nextpnr-ice40",
+    "--hx8k",
+    "--package",
+    "ct256",
+    "--seed",
+    "11",
+    "--freq",
+    "48",
+    "--json",
+    "work/source/interleaved/net.json",
+    "--asc",
+    "work/clock/interleaved.asc",
+    "--report",
+    "work/clock/interleaved.json"
+  ],
+  "critical_paths": [
+    {
+      "end": "posedge clk$SB_IO_IN_$glb_clk",
+      "ns": 13.813999988138676,
+      "start": "posedge clk$SB_IO_IN_$glb_clk"
+    },
+    {
+      "end": "posedge clk$SB_IO_IN_$glb_clk",
+      "ns": 9.212000079452991,
+      "start": "<async>"
+    },
+    {
+      "end": "<async>",
+      "ns": 2.7479999661445618,
+      "start": "posedge clk$SB_IO_IN_$glb_clk"
+    }
+  ],
+  "icetime": 67.82,
+  "limit": 48,
+  "net": "72f1e4f88da0a82d6faa16cb3dcf0788e69c1c583341db77d1aeabe8e6c5455a",
+  "nextpnr": 72.39032745361328,
+  "seconds": 126.892
+}

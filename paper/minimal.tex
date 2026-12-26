@@ -1,0 +1,25 @@
+\chapterline{What a minimal state costs}
+Can the exact signature itself drive a circuit? We implemented this alternative on the four-row, six-chip, three-bit instance. Start with every row possible at zero. At each node try every incoming six-bit word. Update the relative costs, apply the favorable-corner test in (\ref{eq:possible}), and subtract the smallest surviving value. Intern identical signatures at equal depth. Once only one index remains, emit a terminal code. No already impossible row can affect this restricted problem.
+
+\sub{Six decision bits and six memory blocks}
+The first plane leaves 33 distinct nonconstant future functions. At least six bits must cross that cut. The entire machine has one initial node, 33 unresolved nodes at depth one and 24 at depth two. With four terminal codes, all 62 states fit in six bits, including the depth. A separate fresh flag supports synchronous reset. The design uses the current state and word as a 12-bit ROM address. It reads one six-bit successor per accepted plane.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Small circuit & LUT & FF & Carry & LC & RAM & MHz\\
+\midrule
+\rawinput tables/minimal.tex
+\bottomrule
+\end{tabular*}
+\tabend
+\note{Same device and tools, seed 1 only. The RAM primitive includes registered read data. FF counts discrete flip-flops. Each RAM block holds 4,096 bits. The small bucket uses the original $Q=4$ implementation.}
+
+All 262,144 signed inputs were evaluated directly. We matched each reachable entry of the elaborated ROM to its complete array of future answers. SAT checked the controller. Icarus verified every complete RTL transaction at the earliest safe depth. A separate simulation of mapped FPGA models exercised all 3,712 reachable state-word pairs.
+
+Uniform enumeration gives 16,384 one-word, 121,472 two-word and 124,288 three-word decisions. Including retirement, the mean is 3.412 slots. This gives an estimated 38.49 M/s versus 31.21 for full arithmetic. The price is 24,576 ROM bits. A direct truth table for all inputs would need 524,288 bits. Neither approach scales gracefully to the radio bank.
+
+\sub{How far does the practical circuit go?}
+At $\sigma=1$ in the radio experiment, after two planes only 27.1\% of queries still admit a different winner. The bucket requests a third plane on 87.9\%. It stops at the earliest safe plane on 28.2\% of queries overall, and uses at most two extra planes on this group. The constructed offset adversary in Section 6 is worse.
+
+For each accepted plane count one unit per row. Full evaluation broadcasts 192 such row updates per query. The bucket broadcasts 48.35, of which 36.88 have live inputs. Updating only actually possible rows until the first forced output would require 32.06 in this accounting. These are algorithmic counts. Hardware costs include the logic to discover and exploit any such opportunity.

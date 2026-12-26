@@ -1,0 +1,56 @@
+{
+  "artifact": "6806f5b2ea6f4701c90091db46dea2637168b5c625ffce272295012ecb5eddcb",
+  "checks": [
+    {
+      "checked": 104,
+      "cycles": 770,
+      "group_cycles": {
+        "0": 16,
+        "1": 26,
+        "2": 32,
+        "3": 44,
+        "4": 50,
+        "5": 41,
+        "6": 58,
+        "7": 104,
+        "8": 104,
+        "9": 98,
+        "10": 75,
+        "11": 16,
+        "12": 104
+      },
+      "pattern": "work/sim/gate_fast/pattern0.mem",
+      "reads": 664,
+      "sha256": "4433a892f8496707061e2367a2d301cad687eb3e340aee15554455a48bed7ffa",
+      "stalls": false
+    },
+    {
+      "checked": 589,
+      "cycles": 9125,
+      "group_cycles": {
+        "0": 17,
+        "1": 31,
+        "2": 36,
+        "3": 57,
+        "4": 58,
+        "5": 49,
+        "6": 77,
+        "7": 136,
+        "8": 129,
+        "9": 125,
+        "10": 88,
+        "11": 17,
+        "12": 8290
+      },
+      "pattern": "work/sim/gate_fast/pattern1.mem",
+      "reads": 6484,
+      "sha256": "acce430a2db8a311bb28db07216dac28c386e4e63226b623dbf4e9f5ee23b062",
+      "stalls": true
+    }
+  ],
+  "expected": "VERIFIED 693 9895",
+  "limit": 8,
+  "seconds": 4202.410999999999,
+  "status": "PASS",
+  "tb": "fd8cd49c3a86285e1cbd50a9f28ff69a4d1ca20e3ad653947d3900f8be1aea31"
+}

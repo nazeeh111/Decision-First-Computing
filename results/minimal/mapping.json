@@ -1,0 +1,109 @@
+{
+  "driver": "a92c8042ed5b1ac616260d53c9bebfe7bfb3a2f30c1bbd95c38cb055d236c69a",
+  "measurements": {
+    "fixed": {
+      "cells": {
+        "SB_CARRY": 31,
+        "SB_DFF": 1,
+        "SB_DFFE": 8,
+        "SB_DFFESR": 18,
+        "SB_DFFSR": 1,
+        "SB_LUT4": 89
+      },
+      "lc": 109,
+      "map_command": "read_verilog rtl/tiny_fixed.v; synth_ice40 -top core -json work/minimal/fixed/net.json; check -assert; stat",
+      "mapping_s": 19.034,
+      "mhz": 93.61542510986328,
+      "net": "fd1e1efd20d5525ab7c7f959a886037b025b6d879a703d0bb118293e78519bc0",
+      "placement_command": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--freq",
+        "40",
+        "--timing-allow-fail",
+        "--seed",
+        "1",
+        "--json",
+        "work/minimal/fixed/net.json",
+        "--report",
+        "work/minimal/fixed/route.json"
+      ],
+      "ram": 0,
+      "route": "f3df69b8af7154488f079c90aaa78dc660d9f368389465f8203e352c4e610243",
+      "routing_s": 8.771,
+      "source": "343bdfcbb33a987d6bd4e93ac2128382fe5bf4eaf5baf91467f03ca3635ce731",
+      "table": null
+    },
+    "fold": {
+      "cells": {
+        "SB_CARRY": 41,
+        "SB_DFF": 1,
+        "SB_DFFE": 8,
+        "SB_DFFESR": 14,
+        "SB_DFFSR": 1,
+        "SB_LUT4": 102
+      },
+      "lc": 144,
+      "map_command": "read_verilog rtl/tiny_fold.v; synth_ice40 -top core -json work/minimal/fold/net.json; check -assert; stat",
+      "mapping_s": 25.138,
+      "mhz": 52.5872917175293,
+      "net": "45f76637f6895dc44f83bd9a051f140a3d42d06fc466b5b1fbdc81ab63fb4189",
+      "placement_command": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--freq",
+        "40",
+        "--timing-allow-fail",
+        "--seed",
+        "1",
+        "--json",
+        "work/minimal/fold/net.json",
+        "--report",
+        "work/minimal/fold/route.json"
+      ],
+      "ram": 0,
+      "route": "04c3b5999a3034456ed77787f91cd083ef2ce017be1b356c28b98caca1ea3457",
+      "routing_s": 7.97,
+      "source": "3871c202a02ba7009e65a11adb008d82fd6cb7f226be9b824734816a6ef51733",
+      "table": null
+    },
+    "minimum": {
+      "cells": {
+        "SB_DFF": 1,
+        "SB_DFFE": 3,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 17,
+        "SB_RAM40_4K": 6
+      },
+      "lc": 23,
+      "map_command": "read_verilog rtl/tiny_minimum.v; synth_ice40 -top core -json work/minimal/minimum/net.json; check -assert; stat",
+      "mapping_s": 13.645,
+      "mhz": 131.30252075195312,
+      "net": "b476f343315a60c790438d8039f6fd69ab1da3278dd4ba8c9770d958bbfd7de8",
+      "placement_command": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--freq",
+        "40",
+        "--timing-allow-fail",
+        "--seed",
+        "1",
+        "--json",
+        "work/minimal/minimum/net.json",
+        "--report",
+        "work/minimal/minimum/route.json"
+      ],
+      "ram": 6,
+      "route": "c1bb4a4aa8e3d1029c6842ab3bcb4476c793b1d47613848625a20c06def16adc",
+      "routing_s": 3.724,
+      "source": "12fc250a65d95dd57830dc4d66f150658e56daf7d782d9213f56b26ff4b9689a",
+      "table": "5f8593c608942359e6c7ad065c600c4571639149e9bc28be54ae83055e210069"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision-First Computing · Symbol trace</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f9f9f4;--fg:#142e2c;--teal:#00664f;--mid:#506661;--line:#c9d3ca;--light:#e1ede5;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1320px;padding:0 36px 48px;margin:auto}
+header,nav,.bar,.split,.controls,.chooser,.stats,footer{display:flex;align-items:center}
+header,.bar,.split,footer{justify-content:space-between;gap:16px}
+header{border-bottom:1px solid var(--line);padding:20px 0;font-size:14px}
+header b{font-size:16px;font-weight:600;display:flex;align-items:center;gap:12px}
+header span,.mono,code,input,td,th,textarea,.stats strong,.bar span{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header span,small,footer,.muted,.stats,.bar span,summary{color:var(--mid)}
+h1{font:normal clamp(34px,3.6vw,56px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:0}
+h2{font-size:18px;font-weight:600;margin:0}
+p{margin:8px 0 0}
+.intro{margin:32px 0 24px;align-items:flex-end}
+.intro p{color:var(--mid);max-width:640px}
+label{color:var(--mid);font-size:13px;display:grid;gap:4px}
+button,select,textarea{border:1px solid #a9b9b1;border-radius:8px;color:var(--fg);background:white;font:inherit;padding:0 12px;min-height:40px}
+select{font-size:15px}
+button,select,summary{cursor:pointer}
+button:hover:not(:disabled){background:var(--light)}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b76f26;outline-offset:3px}
+.primary,.primary:hover:not(:disabled){background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:#004d3c}
+.chooser,.controls{gap:12px}
+.board{display:grid;grid-template-columns:minmax(400px,1.75fr) minmax(290px,1fr);border-top:2px solid var(--fg);border-bottom:1px solid var(--line)}
+section{min-width:0}
+.trace{padding:20px 32px 24px 0}
+.bar span{font-size:13px}
+aside{border-left:1px solid var(--line);padding:20px 0 24px 32px}
+#grid{border-spacing:3px;table-layout:fixed;width:100%;margin:8px 0;font-size:13px;line-height:1}
+td,th{height:23px;text-align:center;border-radius:3px;font-weight:400}
+thead th{height:28px;font-size:12px;color:var(--mid)}
+th:first-child{width:48px;text-align:left}
+th.now{font-weight:600;color:var(--teal)}
+td{background:#f0f2eb}
+.low{background:#00664f;color:white}
+.in{background:#cfe2d5;color:#193f35}
+.out{color:#735643;background:#ebdfd2}
+.old{color:#9aaea2;background:#edf0ea}
+.unread{background:repeating-linear-gradient(130deg,#eef0e9,#eef0e9 4px,#f8f9f4 4px,#f8f9f4 8px)}
+td.now{box-shadow:0 0 0 1px #4c7a6a}
+tr.win th{color:var(--teal);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;color:var(--mid);font-size:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+i{display:inline-block;border-radius:3px;width:14px;height:14px}
+.legend .unread{border:1px solid var(--line)}
+.controls{margin-top:20px}
+input[type=range]{min-width:40px;flex:1;margin:0;accent-color:var(--teal)}
+.controls button{font-size:14px}
+#state{font:normal clamp(30px,3.1vw,44px)/1.1 Georgia,serif;color:var(--teal);margin:16px 0 8px;letter-spacing:-.025em}
+.stats{justify-content:flex-start;gap:32px;border-block:1px solid var(--line);margin:20px 0;padding:16px 0;font-size:13px}
+.stats strong{display:block;color:var(--fg);font-size:23px;font-weight:500}
+.explain{min-height:76px}
+aside p,.explain,details p{font-size:15px}
+#test{margin:16px 0 0;width:100%}
+#notice{min-height:44px;color:var(--teal);font-size:14px}
+aside h2:last-of-type{margin-top:16px}
+#reveal{font-size:14px;margin-top:8px;color:var(--mid)}
+summary{padding:16px 0;font-size:15px}
+details{border-bottom:1px solid var(--line)}
+details div{max-width:900px}
+details p{margin:0 0 12px}
+textarea{width:100%;font:14px/1.7 var(--mono);padding:12px;height:104px;resize:vertical}
+details .controls{margin:8px 0 16px}
+#message{color:#8b422d}
+footer{font-size:13px;padding:16px 0}
+a{color:var(--teal)}
+@media(max-width:1050px){.intro{flex-direction:column;align-items:flex-start;gap:16px}.trace{padding-right:20px}aside{padding-left:20px}main{padding-inline:24px}.stats{gap:20px}}
+@media(max-width:800px){main{padding:0 16px 32px}.board{grid-template-columns:100%}.trace{padding:16px 0 20px}aside{padding:20px 0;border-left:0;border-top:1px solid var(--line)}.explain{min-height:0}header span{display:none}.intro{margin:24px 0 20px}footer{align-items:flex-start;flex-direction:column}.stats{justify-content:space-between}#grid{border-spacing:2px}.controls{gap:8px}.controls button{padding-inline:10px}th:first-child{width:32px}td,th{font-size:12px}.chooser{flex-wrap:wrap;gap:8px;width:100%}.chooser label{min-width:140px;flex:1}select{min-width:0;max-width:100%;width:100%;font-size:14px;height:44px}.bar{gap:8px}.bar span{font-size:12px}.bar h2{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true" stroke="#00664f" stroke-width="2" fill="none"><path d="M0 3h10l5 5h5l5 4h7M0 9h10l5-1M0 15h10l5 1h5l5-4M0 21h10l5-5"/></svg>Decision-First Computing</b>
+<span>IEEE 802.15.4 &nbsp; / &nbsp; 16 symbols &nbsp; / &nbsp; 32 chips</span>
+</header>
+<div class="split intro">
+<div><h1>When is the winner certain?</h1><p>Read one bit from each signed chip at a time. A row drops out only when the remaining bits cannot save it.</p></div>
+<div class="chooser">
+<label>Input<select id="case">
+<option value="noise100">Noisy signal</option>
+<option value="uniform">Random chips</option>
+<option value="collision">Two strong signals</option>
+<option value="clean">Clean signal</option>
+<option value="offset">Shared offset</option>
+<option value="tie">All zeros</option>
+<option value="last">Last-bit choice</option>
+<option value="custom" disabled>Edited input</option>
+</select></label>
+<label>Hardware<select id="mode"><option value="fast">Buckets of four</option><option value="lift">Common prefix</option><option value="rtmin">Exact minimum</option><option value="boundpair">Compact pair</option></select></label>
+</div>
+</div>
+<div class="board">
+<section class="trace">
+<div class="bar"><h2>Remaining candidates</h2><span id="progress"></span></div>
+<table id="grid" aria-label="Live relative costs by symbol and input plane"></table>
+<div class="legend"><span><i class="low"></i>Lowest bucket</span><span><i class="in"></i>Still in</span><span><i class="out"></i>Eliminated</span><span><i class="unread"></i>Unread</span></div>
+<div class="controls"><button id="prev" aria-label="Previous plane">Back</button><input type="range" id="cursor" min="1" max="12" value="1" aria-label="Input plane"><button id="next">Step</button><button id="end" class="primary">Decide</button></div>
+</section>
+<aside>
+<div class="bar"><h2>Decision certificate</h2><span id="where"></span></div>
+<div aria-live="polite"><div id="state"></div><p id="reason" class="explain"></p></div>
+<div class="stats"><div>Live rows<strong id="live"></strong></div><div>Bits read<strong id="used"></strong></div><div>Bits left<strong id="left"></strong></div></div>
+<h2>Can the suffix change the answer?</h2>
+<p id="suffix"></p>
+<p id="possible" class="muted"></p>
+<button id="test">Change unread bits</button>
+<p id="notice" role="status"></p>
+<div id="reveal"></div>
+</aside>
+</div>
+<details><summary>Inspect or replace the 32 signed chips</summary><div>
+<p>Enter exactly 32 integers from −2048 to 2047, starting at chip 0. These are the quantized inputs to the matched filters.</p>
+<textarea id="values" aria-label="Signed chip values" spellcheck="false"></textarea>
+<div class="controls"><button class="primary" id="apply">Use these chips</button><button id="reset">Restore example</button><span id="message" role="alert"></span></div>
+</div></details>
+<details><summary>Read the proof behind the colors</summary><div>
+<p>Each symbol has 16 positive chips. Subtract each signed input from 2047 and minimize the sum on the positive positions. This preserves the original signed correlation order. Ties go to the smallest symbol number.</p>
+<p>Every live row doubles its previous number and adds the count of positive-mask hits on the new cost plane. Subtract the bottom of the lowest occupied bucket from all live rows. The table shows these translated costs, with smaller values preferred.</p>
+<p>Two rows differ by at most ten positive positions on each side. A row ten or more units behind any live competitor can never catch up. For buckets of four, a translated cost of 13 suffices because some competitor has cost at most 3. Exact minimum uses buckets of one and discards at 10.</p>
+<p>A perfect sign match can certify an answer before the rows disappear. Common prefix also permits this test on the first nonuniform plane. The final plane resolves every remaining tie. Compact pair uses four-bit gaps and shared thresholds to stop as soon as the winner is forced. It needs no separate sign test.</p>
+<p>A row can still win exactly when it wins after setting all unseen cost bits on its own positive chips to zero and all others to one. This favorable completion is simultaneous against every rival. A conservative circuit can keep more rows than are truly possible.</p>
+</div></details>
+<footer><span>Bit-accurate teaching model · The full reference is evaluated separately for comparison.</span><span>12-bit two’s complement &nbsp; / &nbsp; MSB first</span></footer>
+</main>
+<script>
+"use strict";
+const codes=["11011001110000110101001000101110","11101101100111000011010100100010","00101110110110011100001101010010","00100010111011011001110000110101","01010010001011101101100111000011","00110101001000101110110110011100","11000011010100100010111011011001","10011100001101010010001011101101","10001100100101100000011101111011","10111000110010010110000001110111","01111011100011001001011000000111","01110111101110001100100101100000","00000111011110111000110010010110","01100000011101111011100011001001","10010110000001110111101110001100","11001001011000000111011110111000"].map(r=>Array.from(r,Number));
+const examples={"noise100":[-1229,-1949,860,-1414,-1119,-1088,619,-1890,506,623,1345,-2048,679,-226,-956,1638,-1337,1544,-852,801,1094,978,-329,-428,-1021,217,-956,1863,-61,1630,-28,675],"uniform":[-1033,1105,1413,291,374,-2010,256,939,649,-1618,-57,2040,1032,-1864,1598,498,-1024,-307,337,1126,-1036,-774,-1652,-936,810,-848,1135,-1009,-1803,-1258,627,813],"collision":[1533,-28,1,1502,1541,-1548,-1542,1,1566,1540,-1532,-1545,17,-1533,-6,1532,-1520,1528,-6,0,-1539,-1533,10,-1537,-1533,15,1536,5,2,1546,1531,-18],"clean":[1024,1024,1024,-1024,1024,1024,-1024,1024,1024,-1024,-1024,1024,1024,1024,-1024,-1024,-1024,-1024,1024,1024,-1024,1024,-1024,1024,-1024,-1024,1024,-1024,-1024,-1024,1024,-1024]};
+examples.tie=Array(32).fill(0);
+examples.offset=codes[5].map(v=>1023+v);
+examples.last=codes[10].slice();
+const distances=codes.map(row=>codes.map(m=>row.reduce((a,v,k)=>a+v*(1-m[k]),0)));
+function solve(x,mode){
+ const compact=mode==="boundpair",q=(mode==="rtmin"||compact)?1:4;
+ const y=x.map(v=>2047-v);
+ const scores=codes.map(row=>row.reduce((a,v,j)=>a+(v?x[j]:-x[j]),0));
+ const answer=scores.indexOf(Math.max(...scores));
+ const trace=[];
+ let g=codes.map(()=>0),p=g.slice(),uniform=true;
+ for(let t=1;t<=12;t++){
+  const scale=2**(12-t),bits=y.map(v=>(v>>(12-t))&1);
+  const c=codes.map(m=>bits.reduce((a,v,j)=>a+m[j]*v,0));
+  p=p.map((v,i)=>2*v+c[i]);
+  const lead=p.indexOf(Math.min(...p));
+  const slack=codes.map((m,i)=>{
+    const h=distances[lead][i];
+    return i===lead?Infinity:(p[i]-p[lead])*scale-h*(scale-1)-(i<lead?1:0);
+  });
+  const weakest=slack.indexOf(Math.min(...slack));
+  const z=g.map((v,i)=>v===null?Infinity:2*v+c[i]);
+  const F=Math.floor(Math.min(...z)/q)*q;
+  const diff=z.map(v=>v-F);
+  const next=diff.map(v=>v<q+9?v:null);
+  const live=next.filter(v=>v!==null).length;
+  const hit=compact?-1:((t===1||(mode==="lift"&&uniform))?codes.findIndex(m=>m.every((v,j)=>v!==bits[j])):-1);
+  const stateMin=Math.min(...next.map(v=>v===null?Infinity:v));
+  const chosen=hit>=0?hit:next.indexOf(stateMin);
+  const possible=p.flatMap((cost,j)=>p.every((r,i)=>
+   scale*(r-cost)+distances[i][j]*(scale-1)>=Number(i<j))?[j]:[]);
+  const certified=compact&&t<12&&next.some((_,j)=>next.every((gap,i)=>{
+   const h=distances[i][j];
+   return i===j||gap===null||gap>=h-Math.floor((h-Number(i<j))/scale);
+  }));
+  const stop=t===12||(compact?certified:hit>=0||live===1);
+  if(possible.some(i=>next[i]===null)||!possible.includes(answer)||
+     (possible.length===1)!==(slack[weakest]>=0))throw Error("Possible set disagrees");
+  if(compact&&stop!==(possible.length===1))throw Error("Missed optimal stopping point");
+  if(stop&&(chosen!==answer||slack[weakest]<0))throw Error("Model disagrees with full reference");
+  trace.push({t,scale,lead,weakest,slack:slack[weakest],z,F,diff,next,live,hit,chosen,stop,possible,certified});
+  if(stop)break;
+  uniform=uniform&&bits.every(v=>v===bits[0]);
+  g=next;
+ }
+ return {trace,scores,answer,q};
+}
+function completion(x,s){
+ const bad=s.slack<0,src=x.map(v=>2047-v),end=s.scale-1;
+ const champion=solve(x,"fast").answer;
+ return src.map((v,j)=>{
+    let lo;
+    if(!bad)lo=(v&end)^end;
+    else if(champion!==s.lead)lo=0;
+    else lo=codes[s.lead][j]&&!codes[s.weakest][j]?end:0;
+    return 2047-((v&~end)|lo);
+ });
+}
+// MODEL-END
+const $=id=>document.getElementById(id);
+let values=examples.noise100.slice(),baseExample="noise100",result,pos=1;
+const display=i=>String(i).padStart(2,"0");
+function load(jump=true){
+ result=solve(values,$("mode").value);
+ $("values").value=values.join(", ");
+ $("cursor").max=result.trace.length;
+ $("message").textContent="";
+ render(jump?result.trace.length:Math.min(pos,result.trace.length));
+}
+function render(t){
+ pos=t;
+ const state=result.trace[t-1],q=result.q,left=(12-t)*32;
+ $("cursor").value=t;
+ $("cursor").setAttribute("aria-valuetext","Plane "+t+" of 12");
+ $("prev").disabled=t===1;
+ $("next").disabled=$("end").disabled=state.stop;
+ $("progress").textContent="Plane "+t+" of 12";
+ $("where").textContent="Q = "+q;
+ let html="<thead><tr><th scope='col'>ID</th>";
+ for(let j=1;j<=12;j++)html+="<th scope='col' class='"+(j===t?"now":"")+"'>"+j+"</th>";
+ html+="</tr></thead><tbody>";
+ for(let i=0;i<16;i++){
+   html+="<tr class='"+(state.stop&&i===state.chosen?"win":"")+"'><th scope='row'>"+(state.stop&&i===state.chosen?"›":"")+display(i)+"</th>";
+   for(let j=1;j<=12;j++){
+     let cl="unread",value="",detail="Unread";
+     if(j<=t){
+       const u=result.trace[j-1],rem=u.diff[i];
+       if(!Number.isFinite(rem)){cl="old";value="·";detail="Already eliminated"}
+       else if(u.next[i]===null){cl="out";value="×";detail="Discard at "+rem}
+       else {cl=rem<q?"low":"in"; value=rem; detail="Relative cost "+rem}
+     }
+     html+="<td title='"+detail+"' aria-label='"+detail+"' class='"+cl+(t===j?" now":"")+"'>"+value+"</td>";
+   }
+   html+="</tr>";
+ }
+ $("grid").innerHTML=html+"</tbody>";
+ $("live").textContent=state.live;
+ $("used").textContent=32*t;
+ $("left").textContent=left;
+ $("state").textContent=state.stop?"Symbol "+display(state.chosen):state.live+" rows remain";
+ const removed=state.diff.filter(v=>isFinite(v)&&v>=q+9);
+ let reason="The lowest occupied bucket starts at "+state.F+". ";
+ if(state.certified)reason="Every competitor passes its own gap test. No suffix can defeat symbol "+display(state.chosen)+", even after applying the tie rule.";
+ else if(state.hit>=0)reason=(t===1?"The sign pattern":"After a shared prefix, the first varying plane")+" matches symbol "+display(state.hit)+" exactly. That proves a strict win even with other rows still in the table.";
+ else if(state.stop&&state.live>1)reason="All planes were read. The smallest relative cost wins. If several rows tie, the lowest index wins.";
+ else if(removed.length)reason+=removed.length+" "+(removed.length===1?"row reaches":"rows reach")+" the discard threshold of "+(q+9)+" after translation. Each is at least 10 behind a survivor.";
+ else reason+="No new row is "+(q+9)+" units above its start. The circuit needs more bits.";
+ $("reason").textContent=reason;
+ $("suffix").innerHTML=!left?"There are no unread bits.":state.slack>=0?
+ "No. All 2<sup>"+left+"</sup> completions select symbol "+display(state.lead)+"."+(state.stop?"":" The exact pair test already knows the result.") :
+ "Yes. A completion exists that changes the full winner. The strictest challenge comes from symbol "+display(state.weakest)+".";
+ $("possible").textContent="Possible winners · "+state.possible.map(display).join(", ");
+ $("test").textContent=state.slack<0?"Construct a different winner":"Flip every unread bit";
+ $("test").disabled=!left;
+ $("notice").textContent="";
+ const all=result.scores,ans=result.answer,second=all.slice().sort((a,b)=>b-a)[1];
+ $("reveal").textContent="Full reference · symbol "+display(ans)+" with a lead of "+(all[ans]-second)+" in signed correlation.";
+}
+$("case").onchange=()=>{baseExample=$("case").value; values=examples[baseExample].slice();load()};
+$("mode").onchange=()=>load();
+$("cursor").oninput=()=>render(Number($("cursor").value));
+$("prev").onclick=()=>render(pos-1);
+$("next").onclick=()=>render(pos+1);
+$("end").onclick=()=>render(result.trace.length);
+$("reset").onclick=()=>{$("case").value=baseExample;values=examples[baseExample].slice();load()};
+$("apply").onclick=()=>{
+ const a=$("values").value.trim().split(/[\s,]+/).map(Number);
+ if(a.length!==32||a.some(v=>!Number.isInteger(v)||v< -2048||v>2047)){
+  $("message").textContent="Use 32 whole numbers between −2048 and 2047.";return;
+ }
+ values=a;
+ $("case").value="custom";load();
+};
+$("test").onclick=()=>{
+ const before=result.answer, t=pos;
+ values=completion(values,result.trace[t-1]);$("case").value="custom";load(false);
+ $("notice").textContent="Kept "+t+" plane"+(t===1?"":"s")+". The reference "+(before===result.answer?"still selects "+display(before)+".":"changed from "+display(before)+" to "+display(result.answer)+".");
+};
+load();
+</script>
+</body>
+</html>

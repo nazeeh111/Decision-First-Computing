@@ -1,0 +1,17 @@
+{
+  "assignments": 262144,
+  "checker_sha256": "310d4f58aa5ccbd965480b3b8eafe44a4e16bd881aa1cc48d7bce82b3ff6c82f",
+  "flops": 60,
+  "gates": 1640,
+  "miter_sha256": "f3ec4f122b4b53a01e67d1cb05f5e911886017c25d5f7eff202790ab7cecf1a1",
+  "netlist_sha256": "7b992bed6bebb8ab5232998439b6479987af7b46fd965bf8bc52ca304de264fe",
+  "status": "PASS",
+  "unknown_initial_state": true,
+  "winner_counts": [
+    70580,
+    59740,
+    69326,
+    62498
+  ],
+  "yosys_command": "read_verilog -formal -sv proof/tiny_miter.sv; prep -top miter -flatten; memory_map; techmap; opt; dffunmap; simplemap; opt_clean; stat; write_json work/small/net.json"
+}

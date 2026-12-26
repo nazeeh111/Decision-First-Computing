@@ -1,0 +1,50 @@
+{
+  "answers": 39957,
+  "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+  "cells": "ad5657b4105df3736fd60feea268e174a30f3498b71a5d158ec084d2297c701b",
+  "epochs": 875,
+  "inputs": "f0bf8de5819fbcdc18af1967b36edf93b72fdefca3ed31f0df4f07826a7d6a57",
+  "mapping": "c44a70bcb653717f3fd2badb230444230dcc54ecac5ce84664f1c549d09cf987",
+  "periods": {
+    "cold": {
+      "answers": 14000,
+      "clock_fF": 31096700.87049024,
+      "edges": 32745330,
+      "fF": 157549425.591194,
+      "nets": 44537480,
+      "pin_pJ": 8.1522076078085,
+      "reads": 42304,
+      "sinks": 94252210,
+      "ticks": 47457
+    },
+    "load": {
+      "answers": 0,
+      "clock_fF": 110083775.76000059,
+      "edges": 115920000,
+      "fF": 292551.90028299973,
+      "nets": 20259,
+      "pin_pJ": 4.769834159605113,
+      "reads": 0,
+      "sinks": 172813,
+      "ticks": 168000
+    },
+    "steady": {
+      "answers": 14049,
+      "clock_fF": 27720143.153280206,
+      "edges": 29189760,
+      "fF": 160003054.73400077,
+      "nets": 46333863,
+      "pin_pJ": 8.112323908700358,
+      "reads": 42304,
+      "sinks": 95889041,
+      "ticks": 42304
+    }
+  },
+  "schedule": "182c33c51af1a685511406a2428144833a5e81842390d1ebda973c1f37c6b9c8",
+  "seconds": 83.132,
+  "simulator": "e072f713bd8a86f430e4aaae78d54e6267d2d8cf3768b4731a5135afbaee902d",
+  "source": "a8cdaf30cc59cedb2e9305b5cfde3e66b9b54375d10571de7639e1866b7ac3dc",
+  "status": "PASS",
+  "ticks": 300941,
+  "volume": 14000
+}

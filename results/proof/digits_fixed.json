@@ -1,0 +1,69 @@
+{
+  "bits": 5,
+  "bucket": null,
+  "checker_sha256": "55b20c8522233006f1f9f598cfbd2024a8b89d6fa654d2ae7740fac0b6932595",
+  "checks": {
+    "accumulator": {
+      "command": "read_verilog -formal -sv work/proof/digits_fixed/accumulator.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "3defcba3b53927f3a6d1d59db04a7f78f99686dada198c1f6d511f8ad13ec76a",
+      "proof_lines": [
+        "Solving problem with 155 variables and 4 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 0.925,
+      "status": "UNSAT"
+    },
+    "controller": {
+      "command": "read_verilog -formal -sv work/proof/digits_fixed/controller.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts -seq 2 -prove-skip 1 -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "33b23a0a7af03f920bdfbbf10f266eb213c4daa8e0aa5232a4fc9e24625ecaa4",
+      "proof_lines": [
+        "Solving problem with 6981 variables and 17754 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 2.177,
+      "status": "UNSAT"
+    },
+    "cut": {
+      "command": "read_verilog rtl/digits_fixed.v; hierarchy -check -top core; proc; check -assert; write_json work/proof/digits_fixed/net.json",
+      "engine": "Yosys JSON + coefficients",
+      "lanes": 10,
+      "seconds": 0.877,
+      "status": "checked",
+      "verified_adders": 170
+    },
+    "encode": {
+      "command": "read_verilog -formal -sv work/proof/digits_fixed/encode.sv; prep -top check -flatten; chformal -lower; memory_map; opt; check -assert; sat -verify -prove-asserts  -show-inputs -show-outputs",
+      "engine": "yosys sat",
+      "harness_sha256": "ed9cb36054340351800b578c4c493aadbb7a0498c14e728c5b7ae5f80bcb2aa4",
+      "proof_lines": [
+        "Solving problem with 3270 variables and 8914 clauses..",
+        "SAT proof finished - no model found: SUCCESS!"
+      ],
+      "seconds": 3.031,
+      "status": "UNSAT"
+    },
+    "integer": {
+      "engine": "z3 QF_LIA",
+      "goals": 24,
+      "seconds": 0.564,
+      "smt_sha256": "5c13a5963d18dff3592fa161ae5aed50c8a5e0178b0a32329b3499238d16fa1d",
+      "status": "UNSAT"
+    },
+    "tournament": {
+      "engine": "ordered Yosys mux and unsigned comparison proof",
+      "leaves": 10,
+      "status": "checked"
+    }
+  },
+  "inputs_exponent": 320,
+  "mode": "fixed",
+  "radius": 11,
+  "rtl": "rtl/digits_fixed.v",
+  "rtl_sha256": "3fadb62d88919837a95040ec04825fc8de350c0c89e20149b376739f1d3c58ed",
+  "spec": "specs/digits.json",
+  "spec_sha256": "58cfbb8043b06d2d2c8b23c3658526e7c19df079913b487db5eb7dc70f631646",
+  "status": "PASS",
+  "weight": 18
+}

@@ -1,0 +1,122 @@
+{
+  "answers": 25973,
+  "cases": "5955c56768fe47c8358da7d5a5a71eaefd24bb72a4dbbda4e710dfcfb224f56a",
+  "code": "e072f713bd8a86f430e4aaae78d54e6267d2d8cf3768b4731a5135afbaee902d",
+  "edges": 144131,
+  "flops": 282,
+  "groups": {
+    "biased": {
+      "clock_pin_edges": 2611320,
+      "n": 512,
+      "net_toggles": 2550136,
+      "reads": 4118,
+      "sink_toggles": 7340033,
+      "slots": 4630
+    },
+    "clean": {
+      "clock_pin_edges": 144384,
+      "n": 128,
+      "net_toggles": 18112,
+      "reads": 128,
+      "sink_toggles": 170770,
+      "slots": 256
+    },
+    "collision": {
+      "clock_pin_edges": 7044360,
+      "n": 1024,
+      "net_toggles": 10796824,
+      "reads": 11466,
+      "sink_toggles": 29455624,
+      "slots": 12490
+    },
+    "directed": {
+      "clock_pin_edges": 3614676,
+      "n": 493,
+      "net_toggles": 3127399,
+      "reads": 5916,
+      "sink_toggles": 8821314,
+      "slots": 6409
+    },
+    "faded": {
+      "clock_pin_edges": 9502272,
+      "n": 3500,
+      "net_toggles": 8662570,
+      "reads": 13348,
+      "sink_toggles": 28002993,
+      "slots": 16848
+    },
+    "lsb": {
+      "clock_pin_edges": 3753984,
+      "n": 512,
+      "net_toggles": 1899709,
+      "reads": 6144,
+      "sink_toggles": 6501350,
+      "slots": 6656
+    },
+    "noise100": {
+      "clock_pin_edges": 8699700,
+      "n": 3500,
+      "net_toggles": 12319891,
+      "reads": 11925,
+      "sink_toggles": 36915618,
+      "slots": 15425
+    },
+    "noise200": {
+      "clock_pin_edges": 11828208,
+      "n": 3500,
+      "net_toggles": 17203697,
+      "reads": 17472,
+      "sink_toggles": 49806980,
+      "slots": 20972
+    },
+    "noise25": {
+      "clock_pin_edges": 3951384,
+      "n": 3500,
+      "net_toggles": 2026052,
+      "reads": 3506,
+      "sink_toggles": 8988591,
+      "slots": 7006
+    },
+    "noise400": {
+      "clock_pin_edges": 13424328,
+      "n": 3500,
+      "net_toggles": 19012750,
+      "reads": 20302,
+      "sink_toggles": 53953819,
+      "slots": 23802
+    },
+    "noise50": {
+      "clock_pin_edges": 6074280,
+      "n": 3500,
+      "net_toggles": 6959140,
+      "reads": 7270,
+      "sink_toggles": 22967298,
+      "slots": 10770
+    },
+    "tie": {
+      "clock_pin_edges": 1876992,
+      "n": 256,
+      "net_toggles": 1472010,
+      "reads": 3072,
+      "sink_toggles": 5521408,
+      "slots": 3328
+    },
+    "uniform": {
+      "clock_pin_edges": 8762868,
+      "n": 2048,
+      "net_toggles": 13423147,
+      "reads": 13489,
+      "sink_toggles": 38870980,
+      "slots": 15537
+    }
+  },
+  "limit": 0,
+  "logic": 3210,
+  "model": "6596c38ee44e5366f2f7efdc8060575efbe1037e798c66cc592d276ad6459c7d",
+  "net": "e56e27c149dea7489d36f4d28569dba2a34cb943806116fcb73d93fb0d4d1c3a",
+  "network_sha256": "5e71fb9c79323e3acc3cf32545398cb6cd91b764fc3e2a0c023c24ebe48c5da7",
+  "seconds": 30.85,
+  "status": "PASS",
+  "trace_code": "8c469028b9180f5c4f2a779fed385e467350fd49f53540f0e0f53007a87c16d2",
+  "trace_sha256": "22d93215d66fb661a2010632fe6dd9afafcb8a85e39e7d9d02d4ff968d0c7777"
+}

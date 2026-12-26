@@ -1,0 +1,23 @@
+# Reassessment after the initial reviews
+
+The four independent returns predate the six additional pipelined systems. Their findings and [the original responses](dispositions.md) remain available. The following work was performed by the project lead. It uses additional reference computations, software checks of the emitted circuit and adversarial experiments. A new packet records the new scope and inputs. No external peer review or fresh human signoff is implied.
+
+## Findings that changed the decision
+
+**A stronger pipeline reverses the single-query ranking.** A full-precision realization that shares quartet counts and registers all four comparison levels reaches an estimated 11.64 million decisions/s without the source. The earlier pipeline gave 5.38, and the retimed bucket 9.75. The paper now leads with the deep comparator and includes the slower result as an experiment in register placement. The stronger control also wins the original comparison against the single-query bucket at the common 30-million-word/s supply cap. See [the new systems](../results/systems.csv) and [the single-query supply study](../results/supply.csv).
+
+**Conflating parallel scheduling with state savings.** The new full-width pair and refined pipelines have five contexts, use the same exact certificate, read the same words, issue the same addresses and finish in the same slots. Both used 38,820 slots over 14,000 finite presentations at the main setting. With 3,100 versus 1,636 packed cells and 50.45 versus 75.26 MHz, the difference in that pair persists after controlling for scheduled work. Comparing directly with the deep full-score design combines two changes. Lower work per job and interleaved feedback both matter.
+
+**Counting outputs at a finite boundary.** Full occupancy predicts asymptotic capacity by the reciprocal of mean words. Real finite windows may start and end with different amounts of pending work. The refined system finishes 13,905, the ordered one 14,030 and the four-slot bucket 14,049 answers in their respective steady windows. The complete empty-to-empty batches finish exactly 14,000 in every design. [The report script](../bench/scaling.py) checks both measures, with a separate least-available-slot scheduler for the finite run. It uses one full read-volume unit as the denominator for the steady switching experiment. This avoids silently crediting a response that has yet to retire.
+
+**Ordering and stalls.** A later query may finish before its predecessor. A 64-entry buffer adds 792 packed cells to the refined design. The [independent stress test](../tests/schedules.py) uses a static timetable with absolute tags, alternating one- and twelve-plane inputs, disabled clocks at completions, resets and identification wrap. The [observed limit](../results/schedules.json) was 62 enabled edges. The [transition proof](../proof/order.py) checks each storage location with an arbitrary watch index. The proof of non-aliasing and the relation to stable input order are in [the protocol argument](../proof/PIPELINES.md).
+
+**Insufficient novelty boundary.** Subtracting a minimum of high bits with low bits intact is known in trellis normalization. Interleaving independent feedback histories is known as C-slow retiming. [The expanded audit](../audit/novelty.md) identifies both and an independent receiver specification. The research hypothesis concerns the exact characterization of the decision state, nested exclusion, and the verified use of this structure to issue only required planes. A priority or patent claim needs further investigation.
+
+## What was replayed
+
+* Both residue counts from the independent compatibility-set program agree exactly with the anchored count. The new evaluator checks a reduced alphabet against a pure Python recursion.
+* The six earlier synchronous experiments were rerun after generalizing their delay model. No cycle count, word count, answer count, transition count or pin estimate changed in those six results.
+* [The 52 bare-network replays](../results/replay_all.json) cover 1,200,140 answers including reuse across different mappings, widths and designs. They match every retained activity counter. The later deep design has separate records for both mapped technologies.
+* The signed-domain counterexample test agrees with the earliest permitted stop on all 25,973 inputs and produces a feasible earlier-prefix counterexample on every query requiring more than one plane.
+* Whole-system results charge control, registers, both physical block memories and any ordered buffer to the FPGA implementation. The separate Nangate45 calculation cuts at the registered RAM output. It describes pin charging and excludes memory internals. No wall-power conclusion is warranted.

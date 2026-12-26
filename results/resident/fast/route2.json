@@ -1,0 +1,24 @@
+{
+  "command": [
+    "nextpnr-ice40",
+    "--hx8k",
+    "--package",
+    "ct256",
+    "--freq",
+    "40",
+    "--timing-allow-fail",
+    "--seed",
+    "2",
+    "--json",
+    "work/source/fast/net.json",
+    "--report",
+    "work/source/fast/pnr2.json"
+  ],
+  "lc": 1192,
+  "memory": 2,
+  "mhz": 35.45722198486328,
+  "net": "3a2a94b42c94214ea95dbbb156e5eff8418c31f481447b0d1553a0881677e8ea",
+  "report": "4a8289a02edc56bb612c8b2290fc49b37507083e5ba49e7be6382972e4972b15",
+  "seconds": 209.224,
+  "seed": 2
+}

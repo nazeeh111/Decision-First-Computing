@@ -1,0 +1,56 @@
+{
+  "artifact": "19d4e0726ef67c2884160cb3809d163f8cd0457d5af8956c184c12631929f9d2",
+  "checks": [
+    {
+      "checked": 312,
+      "cycles": 2266,
+      "group_cycles": {
+        "0": 48,
+        "1": 74,
+        "2": 97,
+        "3": 136,
+        "4": 146,
+        "5": 125,
+        "6": 173,
+        "7": 312,
+        "8": 312,
+        "9": 277,
+        "10": 204,
+        "11": 48,
+        "12": 312
+      },
+      "pattern": "work/sim/rtl_fast/pattern0.mem",
+      "reads": 1952,
+      "sha256": "d7b0e3d4d8d66ed246595044eb3ec4dd8d43aea645f08c2130d620b111dcb162",
+      "stalls": false
+    },
+    {
+      "checked": 781,
+      "cycles": 10752,
+      "group_cycles": {
+        "0": 53,
+        "1": 87,
+        "2": 114,
+        "3": 183,
+        "4": 172,
+        "5": 157,
+        "6": 209,
+        "7": 394,
+        "8": 414,
+        "9": 374,
+        "10": 249,
+        "11": 56,
+        "12": 8275
+      },
+      "pattern": "work/sim/rtl_fast/pattern1.mem",
+      "reads": 7580,
+      "sha256": "eb5c27ca387a4b8232db9dd8f716033cdcfd30a4d3eb7a8a2d0cfebebb1b04af",
+      "stalls": true
+    }
+  ],
+  "expected": "VERIFIED 1093 13018",
+  "limit": 24,
+  "seconds": 30.307,
+  "status": "PASS",
+  "tb": "1df0c486b84b0e838544da4d64e512be198e427d70e61166365e81f3a1cc2553"
+}

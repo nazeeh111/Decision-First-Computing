@@ -1,0 +1,20 @@
+{
+  "carry": 658,
+  "cells": {
+    "SB_CARRY": 658,
+    "SB_DFF": 297,
+    "SB_DFFE": 506,
+    "SB_DFFESR": 4,
+    "SB_DFFSR": 12,
+    "SB_LUT4": 1422
+  },
+  "command": "read_verilog rtl/deep.v; synth_ice40 -top core -json work/chips/deep/net.json; check -assert; stat",
+  "dsp": 0,
+  "ff": 819,
+  "lut": 1422,
+  "ram": 0,
+  "rtl": "931d9bc07e5d7043e71b1e92de57f14cdc5cb03e4d6393106a6e0daacf6a5e96",
+  "seconds": 36.634,
+  "sha256": "dca1ed95a81c96e9c07bfc4c50e292dd84db0ce9a426f76b15edc5d171e7e25f",
+  "yosys": "Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+}

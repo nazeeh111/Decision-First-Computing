@@ -1,0 +1,5 @@
+# Acceptance question
+
+The requested work is a practical decision-first hardware demonstrator. It must preserve the exact finite decision for every permitted input, generate synthesizable RTL from a high-level objective and compare fairly with optimized full evaluation and strong adaptive stopping. The user also requested independent formal evidence, random and adversarial tests, an extensive novelty audit, actual synthesis, traffic, switching and timing, limitations, a paper with figures and a commercial assessment. Do not infer novelty or power savings from an operation count.
+
+The first review covers the core all-input theorem for the 16 by 32 signed 12-bit instance only. The exact public interface and argument are in proof/PROOF.md. The decision depends on the combined reasoning and checked facts, not on a claim that every line of the compiler is verified. A material flaw in a cut, arithmetic bound, sign or tie case, protocol, reference correspondence or proof coverage should change the claim or the implementation.

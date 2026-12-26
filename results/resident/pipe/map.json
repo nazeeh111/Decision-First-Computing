@@ -1,0 +1,16 @@
+{
+  "cells": {
+    "SB_CARRY": 527,
+    "SB_DFF": 74,
+    "SB_DFFE": 292,
+    "SB_DFFESR": 252,
+    "SB_DFFSR": 3,
+    "SB_LUT4": 1530,
+    "SB_RAM40_4K": 2
+  },
+  "command": "read_verilog rtl/pipe.v rtl/resident.v; chparam -set FIXED 1 resident; synth_ice40 -top resident -json work/source/pipe/net.json; check -assert; stat",
+  "core": "5ef2ae1f133df0aebd772466d0dc6e9c7af2e7862b3f31fda6c4a8fb2d4ab025",
+  "net": "8263848baeb9306f34651a06163866c3706f0641543a7e42b8d921f9752461f7",
+  "seconds": 118.253,
+  "source": "29bed16ab745c36876d4ef5bb5adb9a0a95cb5b580bfd73763c82355cb24987e"
+}
